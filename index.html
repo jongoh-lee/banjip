@@ -17,8 +17,8 @@ window.CONFIG = {
   // 입금 계좌: 직접 입력해 주세요. 예) "OO은행 000-000000-00-000 (예금주 OOO)"
   ACCOUNT: "",
   // 다운로드 링크 (구글 드라이브 공유 링크)
-  EBOOK_URL: "",
-  WORKBOOK_URL: "",
+  EBOOK_URL: "https://drive.google.com/file/d/1c6pXCbgoyw-jjGilbKSmrrA9ZeFitvLn/view?usp=sharing",
+  WORKBOOK_URL: "https://drive.google.com/file/d/1JoweAe1sNzH0ktshI0W4NR_HjBibv4HO/view?usp=sharing",
   // 메타 픽셀 ID (없으면 비워 두세요)
   PIXEL_ID: "",
   PRICE: "19,000원"
@@ -90,6 +90,10 @@ input[type=text],input[type=email]{width:100%;padding:14px;border-radius:10px;bo
 .paybox .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:14px;color:var(--ink)}
 .paybox .row b{font-size:22px}
 .linkbtn{background:none;border:0;padding:6px 0;text-decoration:underline;color:var(--sub);cursor:pointer;font-family:inherit;font-size:14px}
+.pv{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -4px;-webkit-overflow-scrolling:touch}
+.pv a{flex:0 0 78%;max-width:78%;scroll-snap-align:center}.pv img{width:100%;border-radius:8px;border:1px solid var(--line);background:#fff;box-shadow:0 6px 18px rgba(40,25,15,.08)}
+@media(min-width:600px){.pv a{flex-basis:46%;max-width:46%}}
+.pvhint{color:var(--sub);font-size:13px;margin:0}
 footer{color:var(--sub);font-size:13px;padding:30px 0 110px;border-top:1px solid var(--line);margin-top:30px}
 footer p{margin:4px 0}
 </style>
@@ -114,6 +118,13 @@ footer p{margin:4px 0}
   <div class="stat"><b>5주</b><span>직장 다니면서 준비한 기간</span></div>
 </div>
 
+
+<section>
+  <h2>앞부분 미리 읽어 보세요</h2>
+  <p class="lead">표지, 목차, 그리고 "결과부터 보여드릴게요" 편까지 책 앞부분 8장을 그대로 넣었어요.</p>
+  <div class="pv"><a href="img/p1.jpg" target="_blank" rel="noopener"><img src="img/p1.jpg" alt="전자책 1번째 장" loading="lazy"></a><a href="img/p2.jpg" target="_blank" rel="noopener"><img src="img/p2.jpg" alt="전자책 2번째 장" loading="lazy"></a><a href="img/p3.jpg" target="_blank" rel="noopener"><img src="img/p3.jpg" alt="전자책 3번째 장" loading="lazy"></a><a href="img/p4.jpg" target="_blank" rel="noopener"><img src="img/p4.jpg" alt="전자책 4번째 장" loading="lazy"></a><a href="img/p5.jpg" target="_blank" rel="noopener"><img src="img/p5.jpg" alt="전자책 5번째 장" loading="lazy"></a><a href="img/p6.jpg" target="_blank" rel="noopener"><img src="img/p6.jpg" alt="전자책 6번째 장" loading="lazy"></a><a href="img/p7.jpg" target="_blank" rel="noopener"><img src="img/p7.jpg" alt="전자책 7번째 장" loading="lazy"></a><a href="img/p8.jpg" target="_blank" rel="noopener"><img src="img/p8.jpg" alt="전자책 8번째 장" loading="lazy"></a></div>
+  <p class="pvhint">옆으로 넘겨 보세요 → 누르면 크게 볼 수 있어요.</p>
+</section>
 <section>
   <h2>아낀 건 자재가 아니라 관리비였어요</h2>
   <p>2023년에 받은 턴키 견적은 4,000~4,500만원이었어요. 재건축 이야기가 나올지 몰라서, 인테리어에 큰돈을 쓰기는 부담이었어요.</p>
