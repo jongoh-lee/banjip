@@ -8,7 +8,7 @@
 <meta property="og:title" content="턴키 견적 4,000만원 집, 반셀프로 2,300만원대에 끝냈어요">
 <meta property="og:description" content="32평 구축 반셀프 인테리어 실전 기록 전자책 107쪽 + 실전 워크북">
 <meta property="og:image" content="img/hero.jpg">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
 /* ===== 설정: 여기만 채우면 돼요 ===== */
 window.CONFIG = {
@@ -25,314 +25,582 @@ window.CONFIG = {
 };
 </script>
 <style>
-:root{--bg:#f7f4ee;--card:#fdfbf7;--white:#fff;--raised:#efe9df;--ink:#1f1b16;--sub:#5e554a;--muted:#7b7266;--line:rgba(31,27,22,.08);--line2:rgba(31,27,22,.14);--acc:#2f5a44;--accd:#264a38;--dark:#1c1a18;--dink:#efe9de;--dsub:#aaa398;--dmuted:#8a847a}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
-img{display:block;max-width:100%}
-a{color:inherit}
-h1,h2,h3{text-wrap:balance;margin:0}
-p{margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
-.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
-.sec{padding-block:96px}
-.h2{font-size:clamp(28px,3.6vw,40px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
-.lead{font-size:17px;line-height:1.7;color:var(--sub)}
-.head{display:flex;flex-direction:column;gap:12px;max-width:720px}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;font-size:17px;padding:12px 24px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;transition:background-color .16s cubic-bezier(.22,1,.36,1)}
-.btn:hover{background:var(--accd)}
+
+body{margin:0;background:#ffffff}
+a{color:inherit}a:hover{color:inherit}
+.pg{container-type:inline-size;container-name:page;font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo',sans-serif;font-size:16px;line-height:1.65;color:#111111;background:#ffffff;word-break:keep-all;overflow-wrap:anywhere}
+.pg *{box-sizing:border-box}
+.pg :where(h1,h2,h3,p,figure,blockquote,ol,ul){margin:0;padding:0}
+.pg :where(ol,ul){list-style:none}
+.pg :where(img){display:block;max-width:100%}
+.pg :focus-visible{outline:2px solid var(--acc,#d12f22);outline-offset:2px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:40px}
+.sec{padding-block:clamp(72px,8cqi,112px)}
+.line{border-top:1px solid #e8e8e8}
+.num{font-variant-numeric:tabular-nums}
+.acc{color:var(--acc,#d12f22)}
+.kicker{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#666666}
+.h2{font-size:clamp(30px,4cqi,48px);font-weight:700;line-height:1.22;letter-spacing:-0.045em;text-wrap:balance}
+.sub{color:#666666;font-size:16px;line-height:1.7}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-bottom:clamp(32px,4cqi,48px)}
+.sec-head .left{display:flex;flex-direction:column;gap:16px}
+.aside{border-left:1px solid #dddddd;padding-left:24px;max-width:300px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:8px;border:1px solid transparent;font-family:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background-color .15s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1)}
 .btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
-.btn.ghost:hover{background:var(--raised)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn-acc{background:var(--acc,#d12f22);color:#ffffff}.btn-acc:hover{background:#b0261b;color:#ffffff}
+.btn-dark{background:#111111;color:#ffffff}.btn-dark:hover{background:#333333;color:#ffffff}
+.btn-line{background:#ffffff;color:#111111;border-color:#cccccc}.btn-line:hover{background:#f5f5f5;color:#111111}
+.btn-sm{min-height:40px;padding:0 16px;font-size:15px}
+
 /* header */
-.top{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.94);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(6px)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.logo{font-weight:700;font-size:18px;text-decoration:none}
-.nav{display:flex;align-items:center;gap:24px;font-size:15px}
-.nav a{color:var(--sub);text-decoration:none}
-.nav a:hover{color:var(--ink)}
-.nav .btn{font-size:15px;padding:8px 16px;border-radius:8px;color:#fff}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:20px;border-bottom:1px solid #e8e8e8}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+.brand b{font-size:20px;font-weight:700;letter-spacing:-0.04em}
+.brand span{font-size:13px;color:#777777;padding-left:16px;border-left:1px solid #dddddd}
+.nav{display:flex;align-items:center;gap:24px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;color:#444444}.nav a:hover{color:#111111}
+.nav a.btn,.nav a.btn:hover{color:#ffffff}
+
 /* hero */
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-block:64px 48px}
-.hero>div{flex:1 1 min(100%,460px);min-width:0}
-.hero .txt{display:flex;flex-direction:column;gap:24px}
-.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;font-weight:700;letter-spacing:-.02em}
-.hero .lead{font-size:18px;max-width:36rem}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-.note{font-size:14px;color:var(--muted)}
-.hero img{width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:16px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-bottom:80px}
-.stats div{padding:24px 0;display:flex;flex-direction:column;gap:4px}
-.stats b{font-size:clamp(24px,3vw,32px);font-weight:700;font-variant-numeric:tabular-nums}
-.stats span{color:var(--sub);font-size:15px}
-/* book */
-.split{display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start}
-.split>*{flex:1 1 min(100%,440px);min-width:0}
-.col{display:flex;flex-direction:column;gap:32px}
-.list{display:flex;flex-direction:column}
-.list>div{padding:20px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
-.list>div:last-child{border-bottom:1px solid var(--line)}
-.list h3{font-size:18px;font-weight:700}
-.list p{color:var(--sub)}
-.receipt{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 8px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px;font-variant-numeric:tabular-nums}
-.receipt .rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.receipt .rh b{font-size:18px}
-.receipt .rh span{font-size:13px;color:var(--muted)}
-.receipt ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
-.receipt li{display:flex;align-items:baseline;gap:8px}
-.receipt li i{flex:1;border-bottom:1px dotted rgba(31,27,22,.3)}
-.receipt li.muted{color:var(--muted)}
-.receipt .sum{border-top:2px solid var(--ink);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.receipt .sum b:last-child{font-size:clamp(24px,3vw,32px);color:var(--acc)}
-.receipt .foot{font-size:13px;color:var(--muted)}
-/* before-after */
-.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 24px;align-items:start;margin-top:40px}
-.ba figure{margin:0;display:flex;flex-direction:column;gap:12px}
-.ba img{width:100%;border-radius:12px}
-.ba img.tall{aspect-ratio:4/5;object-fit:cover}
-figcaption{color:var(--sub);font-size:15px}
-figcaption b{color:var(--ink);font-weight:500}
-/* dark */
-.dark{background:var(--dark);color:var(--dsub)}
-.dark .h2{color:var(--dink)}
-.fears{display:flex;flex-direction:column;gap:24px}
-.fears>div{display:flex;gap:16px}
-.fears>div>span{flex:0 0 24px;color:var(--dmuted);font-variant-numeric:tabular-nums}
-.fears b{display:block;color:var(--dink);font-weight:500;margin-bottom:4px}
-.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.pics figure{margin:0;display:flex;flex-direction:column;gap:8px}
-.pics img{width:100%;height:clamp(280px,40vw,480px);object-fit:cover;border-radius:12px}
-.pics img.topcrop{object-position:top}
-.pics figcaption{font-size:13px;color:var(--dmuted)}
-/* preview */
-.pvhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
-.pv{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;margin-top:32px;scroll-snap-type:x mandatory}
-.pv button{flex:0 0 232px;padding:0;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:zoom-in;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05);scroll-snap-align:start}
-.pv img{width:100%}
-.hint{font-size:14px;color:var(--muted);margin-top:4px}
-.lb{position:fixed;inset:0;z-index:40;background:rgba(20,18,16,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
-.lb.open{display:flex}
-.lb .bar{display:flex;align-items:center;gap:12px;color:var(--dink);font-size:15px;font-variant-numeric:tabular-nums}
-.lb .bar button{height:40px;min-width:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(239,233,222,.24);background:transparent;color:var(--dink);cursor:pointer;font-family:inherit;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
-.lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:6px;background:#fff;cursor:zoom-out}
+.hero-top{display:flex;flex-direction:column;gap:20px;padding-top:clamp(28px,3.6cqi,44px)}
+.hero-top h1{font-size:clamp(34px,5.3cqi,64px);font-weight:700;line-height:1.16;letter-spacing:-0.055em;text-wrap:balance}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.who{display:flex;align-items:center;gap:12px}
+.who i{width:40px;height:40px;border-radius:50%;background:#111111;color:#ffffff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:15px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:clamp(28px,3cqi,40px)}
+.media{border-radius:16px;overflow:hidden;background:#111111;display:flex;flex-direction:column}
+.media-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#ffffff;font-size:13px}
+.media-bar span:first-child{display:flex;align-items:center;gap:8px}
+.ba-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;flex:1;min-height:0}
+.ba-hero figure{position:relative;margin:0;min-height:0}
+.ba-hero img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover}
+.tag{position:absolute;left:12px;top:12px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;line-height:1.5}
+.tag-before{background:rgba(17,17,17,.82);color:#ffffff}
+.tag-after{background:#ffffff;color:#111111}
+.card{border:1px solid #e3e3e3;border-radius:16px;background:#ffffff;padding:clamp(24px,2.4cqi,32px);display:flex;flex-direction:column;gap:16px}
+.dot{font-size:14px;font-weight:500;color:#666666}
+.card h3{font-size:clamp(22px,2.3cqi,28px);font-weight:700;line-height:1.3;letter-spacing:-0.045em}
+.price{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.price b{font-size:clamp(38px,4cqi,48px);font-weight:700;letter-spacing:-0.05em;line-height:1}
+.steps-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:24px 28px;font-size:14px}
+.steps-row ol{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.steps-row li{display:flex;align-items:center;gap:24px;color:#444444}
+.steps-row li b{color:#999999;font-weight:500;margin-right:4px;font-variant-numeric:tabular-nums}
+.steps-row li+li::before{content:"\2192";color:#999999}
+
+/* stats */
+.panel{background:#f6f6f6;border:1px solid #ebebeb;border-radius:16px;padding:clamp(24px,3.4cqi,44px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats>div{display:flex;flex-direction:column;gap:6px;padding:8px clamp(16px,2.4cqi,32px)}
+.stats>div+div{border-left:1px solid #dddddd}
+.stats>div:first-child{padding-left:0}
+.stats span{font-size:14px;color:#666666}
+.stats b{font-size:clamp(30px,4.2cqi,52px);font-weight:700;letter-spacing:-0.05em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats small{font-size:16px;font-weight:700;margin-left:2px}
+
+/* before after cards */
+.ba{display:flex;flex-direction:column;gap:32px}
+.ba-row{display:flex;gap:20px;align-items:flex-start}
+.ba-row figure{min-width:0}
+.ba figure{display:flex;flex-direction:column;gap:12px}
+.ba img{width:100%;border-radius:12px;border:1px solid #e3e3e3}
+.ba figcaption{display:flex;flex-direction:column;gap:2px}
+.ba figcaption b{font-size:16px;font-weight:700}
+.ba figcaption span{font-size:14px;color:#777777;line-height:1.55}
+
+/* book tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tile{border:1px solid #e3e3e3;border-radius:16px;padding:clamp(24px,2.8cqi,32px);display:flex;flex-direction:column;gap:8px}
+.tile .num{font-size:14px;color:#999999;margin-bottom:8px}
+.tile h3{font-size:clamp(19px,1.9cqi,22px);font-weight:700;line-height:1.35;letter-spacing:-0.03em}
+.tile p{font-size:15px;color:#666666;line-height:1.7}
+
+/* receipt panel */
+.rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5cqi,72px);align-items:start}
+.rc ul{display:flex;flex-direction:column;font-size:15px}
+.rc li{display:flex;justify-content:space-between;gap:16px;padding-block:8px;border-bottom:1px solid #e3e3e3;font-variant-numeric:tabular-nums}
+.rc li span:last-child{font-weight:600}
+.rc .total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:2px solid #111111;margin-top:-1px}
+
+/* fears */
+.fears{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5cqi,72px);align-items:center}
+.fear{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;padding-block:16px;border-top:1px solid #dddddd}
+.fear:last-child{border-bottom:1px solid #dddddd}
+.fear>span{font-size:14px;font-weight:500;color:#999999;padding-top:2px;font-variant-numeric:tabular-nums}
+.fear h3{font-size:17px;font-weight:700;letter-spacing:-0.04em;margin-bottom:4px}
+.fear p{font-size:14px;color:#555555;line-height:1.65}
+.fear-pics{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center}
+.fear-pics figure{display:flex;flex-direction:column;gap:8px;align-items:center;font-size:13px;color:#777777}
+.fear-pics img{width:100%;aspect-ratio:3/4.2;object-fit:cover;border-radius:8px}
+.fear-pics .top{object-position:top}
+
+/* reader */
+.reader{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:clamp(28px,5cqi,64px);align-items:center}
+.page-big{width:100%;border:1px solid #e3e3e3;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.08)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.icon-btn{width:44px;height:44px;border-radius:8px;border:1px solid #cccccc;background:#ffffff;color:#111111;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background-color .15s cubic-bezier(.22,1,.36,1)}
+.icon-btn:hover{background:#f5f5f5}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.thumb{padding:0;border:0;border-radius:4px;overflow:hidden;background:#ffffff;cursor:pointer;display:block}
+.thumb img{width:100%}
+
 /* workbook */
-.wb{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
-.wb>img{flex:1 1 min(100%,420px);min-width:0;max-width:520px;border-radius:12px;border:1px solid var(--line)}
-.wb>div{flex:1 1 min(100%,420px);min-width:0;display:flex;flex-direction:column;gap:24px}
-.wbl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));column-gap:24px}
-.wbl div{padding:12px 0;border-top:1px solid var(--line)}
+.wb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5cqi,72px);align-items:center}
+.checks{display:flex;flex-direction:column;gap:12px;font-size:15px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks svg{flex:0 0 18px;margin-top:4px}
+
 /* life */
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:40px}
-.two img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
-blockquote{margin:40px 0 0;padding:8px 0 8px 24px;border-left:2px solid var(--acc);display:flex;flex-direction:column;gap:8px}
-blockquote p{font-size:clamp(20px,2.4vw,24px);font-weight:500;line-height:1.5}
-blockquote span{color:var(--muted);font-size:14px}
+.life{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:20px}
+.life img{width:100%;border-radius:12px}
+.reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.review{background:#f6f6f6;border:1px solid #ebebeb;border-radius:16px;padding:clamp(24px,2.8cqi,32px);display:flex;flex-direction:column;gap:12px}
+.review .stars{color:#111111;font-size:14px;letter-spacing:2px}
+.review p{font-size:clamp(17px,1.7cqi,19px);font-weight:600;line-height:1.6;letter-spacing:-0.02em}
+.review span{font-size:14px;color:#777777}
+
 /* buy */
-.buybg{background:var(--raised)}
-.buyl{display:flex;flex-direction:column;gap:24px}
-.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px;font-size:17px}
-.steps li{display:flex;gap:16px}
-.steps li span:first-child{flex:0 0 24px;color:var(--muted);font-variant-numeric:tabular-nums}
-.buyl img{width:160px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-.buy{background:var(--card);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 8px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px}
-.buy .ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px}
-.buy .ph div{display:flex;flex-direction:column;gap:4px}
-.buy .ph b{font-size:18px}
-.buy .ph small{color:var(--muted);font-size:14px}
-.price{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
-.price s{color:var(--muted);font-size:15px}
-.price b{font-size:32px!important;font-weight:700}
-.acct{background:var(--raised);border-radius:10px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
-.acct small{color:var(--muted);font-size:14px}
-.acct b{font-size:20px;font-variant-numeric:tabular-nums}
-.linkbtn{align-self:flex-start;background:none;border:0;padding:4px 0;text-decoration:underline;color:var(--sub);cursor:pointer;font-family:inherit;font-size:14px}
-form{display:flex;flex-direction:column;gap:16px}
-label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--sub)}
-input[type=text],input[type=email]{width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--line2);font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
-input:focus{outline:2px solid var(--acc);outline-offset:1px}
-.btn.full{width:100%;padding:16px}
-.msg{font-size:14px;min-height:20px}
-.msg.err{color:#dc2626}
+.buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;border:1px solid #e3e3e3}
+.buy-l{background:#151517;color:#ffffff;padding:clamp(28px,3.4cqi,44px);display:flex;flex-direction:column;gap:24px}
+.buy-r{background:#ffffff;padding:clamp(28px,3.4cqi,44px);display:flex;flex-direction:column;gap:20px}
+.nsteps{display:flex;flex-direction:column;gap:12px;font-size:15px}
+.nsteps li{display:flex;gap:12px;align-items:center}
+.nsteps li span:first-child{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:12px;font-variant-numeric:tabular-nums}
+.acct{background:#f6f6f6;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.field{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#555555}
+.field span:last-child{border:1px solid #d6d6d6;border-radius:8px;padding:12px 16px;font-size:16px;color:#999999}
+
 /* faq */
-.faq{max-width:880px}
-.faq .list{margin-top:32px}
-.faq .list>div{padding:24px 0;border-color:var(--line2)}
-/* modal */
-.modal{position:fixed;inset:0;background:rgba(20,18,16,.45);display:none;align-items:flex-end;justify-content:center;z-index:30}
-.modal.open{display:flex}
-.sheet{background:var(--card);width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto}
-@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:16px}}
-.sheet .mt{display:flex;justify-content:space-between;align-items:center}
-.sheet h3{font-size:24px;font-weight:700}
-.x{width:36px;height:36px;border-radius:10px;border:0;background:var(--raised);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
-.dl{display:grid;gap:8px;margin:8px 0}
-.dl a{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;padding:16px;border-radius:10px}
-.dl a.sec{background:var(--ink)}
-.paybox{background:var(--raised);border-radius:12px;padding:16px 20px;font-size:14px;color:var(--sub);display:flex;flex-direction:column;gap:4px}
-.paybox .acc{color:var(--ink);font-size:20px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
-.paybox .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line2);margin-top:12px;padding-top:12px;color:var(--ink)}
-.paybox .row b{font-size:22px;font-variant-numeric:tabular-nums}
-/* footer */
-footer{background:var(--dark);color:var(--dmuted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-block:48px}
-footer .wrap>div{display:flex;flex-direction:column;gap:4px}
-footer b{color:var(--dink);font-size:16px;margin-bottom:4px}
-/* mobile */
-.sticky{display:none}
-@media(max-width:760px){
- .nav a:not(.btn){display:none}
- .sec{padding-block:64px}
- .hero{padding-block:40px 40px;gap:32px}
- .split,.wb{gap:40px}
- .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(247,244,238,.96);border-top:1px solid var(--line2);align-items:center;justify-content:space-between;gap:12px}
- .sticky small{color:var(--muted)}
- footer .wrap{padding-bottom:112px}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6cqi,96px);align-items:start}
+.faq-list{border-top:2px solid #111111}
+.pg details{border-bottom:1px solid #e3e3e3}
+.pg summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:36px minmax(0,1fr) 20px;gap:8px;align-items:baseline;padding-block:20px;font-size:17px;font-weight:700;letter-spacing:-0.03em}
+.pg summary::-webkit-details-marker{display:none}
+.pg summary small{font-size:13px;font-weight:500;color:#999999;font-variant-numeric:tabular-nums}
+.pg summary::after{content:"+";font-size:20px;font-weight:400;color:#555555;justify-self:end}
+.pg details[open] summary::after{content:"\2212"}
+.pg details p{padding:0 0 20px 44px;color:#555555;font-size:15px;max-width:62ch}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px;padding-block:40px;font-size:13px;color:#777777;border-top:1px solid #e8e8e8}
+.buybar{display:none}
+
+@container page (max-width:1000px){
+  .nav a:not(.btn){display:none}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .rc,.fears,.reader,.wb,.faq{grid-template-columns:minmax(0,1fr)}
+  .page-big{max-width:460px;margin-inline:auto}
+  .buy{grid-template-columns:minmax(0,1fr)}
+  .aside{border-left:0;padding-left:0;max-width:none}
 }
+@container page (max-width:640px){
+  .wrap{padding-inline:20px}
+  .brand span{display:none}
+  .hdr{padding-block:14px}
+  .hero-meta .who{display:none}
+  .steps-row ol{gap:8px 14px}
+  .steps-row li{gap:14px}
+  .steps-row>a{display:none}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stats>div{padding:14px 0}
+  .stats>div+div{border-left:0;border-top:1px solid #dddddd}
+  .ba-row{gap:12px}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .life{grid-template-columns:minmax(0,1fr)}
+  .reviews{grid-template-columns:minmax(0,1fr)}
+  .fear-pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .fear-pics>svg{display:none}
+  .thumbs{gap:6px}
+  .foot{padding-bottom:32px}
+  .buybar{display:flex;position:sticky;bottom:0;z-index:5;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:rgba(255,255,255,.97);border-top:1px solid #e3e3e3}
+}
+@container page (max-width:480px){
+  .ba{gap:24px}
+  .ba-row{flex-direction:column;gap:24px}
+  .ba-row figure{flex:none !important;width:100%}
+}
+
+
+.field input{border:1px solid #d6d6d6;border-radius:8px;padding:12px 16px;font-size:16px;font-family:inherit;color:#111111;background:#ffffff;width:100%}
+.field input::placeholder{color:#aaaaaa}
+.field input:focus{outline:2px solid #111111;outline-offset:1px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:#111111;text-decoration:underline;cursor:pointer}
+.msg{font-size:14px;min-height:20px;margin-top:-8px}.msg.err{color:#d12f22}
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.5);display:none;align-items:flex-end;justify-content:center;z-index:30;font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;word-break:keep-all}
+.modal.open{display:flex}
+.sheet{background:#ffffff;width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto;color:#111111}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:16px}}
+.sheet .mt{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.sheet h3{font-size:24px;font-weight:700;letter-spacing:-0.03em;margin:0}
+.sheet p{margin:0}
+.x{width:36px;height:36px;border-radius:8px;border:0;background:#f2f2f2;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#111111}
+.dl{display:grid;gap:8px;margin:8px 0}
+.dl a{display:block;text-align:center;background:#d12f22;color:#ffffff;text-decoration:none;font-weight:600;padding:16px;border-radius:8px}
+.dl a.sec{background:#111111}
+.paybox{background:#f6f6f6;border-radius:12px;padding:16px 20px;font-size:14px;color:#555555;display:flex;flex-direction:column;gap:4px}
+.paybox .acc{color:#111111;font-size:20px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.paybox .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dddddd;margin-top:12px;padding-top:12px;color:#111111}
+.paybox .row b{font-size:22px;font-variant-numeric:tabular-nums}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(17,17,17,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
+.lb.open{display:flex}
+.lb .bar{display:flex;align-items:center;gap:12px;color:#ffffff;font-size:15px;font-family:'Pretendard',sans-serif;font-variant-numeric:tabular-nums}
+.lb .bar button{height:40px;min-width:40px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#ffffff;cursor:pointer;font:inherit}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:6px;background:#ffffff;cursor:zoom-out}
+
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#top">반값집 견적실</a>
-  <nav class="nav">
-    <a href="#book">책 소개</a><a href="#before-after">공사 전후</a><a href="#preview">미리보기</a><a href="#workbook">워크북</a><a href="#faq">질문</a>
-    <a class="btn" href="#buy" data-ev="nav_cta">구매하기</a>
-  </nav>
-</div></header>
+<div class="pg" id="top" style="--acc: #d12f22">
 
-<main id="top">
 <div class="wrap">
-  <section class="hero">
-    <div class="txt">
-      <h1>턴키 견적 4,000만원 집,<br>반셀프로 2,300만원대에 끝냈어요</h1>
-      <p class="lead">1995년 준공 부천 32평 구축 아파트예요. 업체 12팀을 직접 부르고 17일 만에 끝낸 과정을 정산표와 문자 원문 그대로 담았어요.</p>
-      <div class="acts"><a class="btn" href="#buy" data-ev="hero_cta">19,000원에 받기</a><a class="btn ghost" href="#preview">앞부분 미리 읽기</a></div>
-      <p class="note">전자책 PDF 107쪽과 실전 워크북(PDF·엑셀)을 함께 드려요.</p>
+  <header class="hdr">
+    <a href="#top" class="brand"><b>반값집 견적실</b><span>반셀프 인테리어 전자책</span></a>
+    <nav class="nav">
+      <a href="#before-after">공사 전후</a>
+      <a href="#book">책 구성</a>
+      <a href="#preview">미리보기</a>
+      <a href="#buy" class="btn btn-dark btn-sm">구매하기 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+    </nav>
+  </header>
+
+  <section class="hero-top">
+    <h1>턴키 견적 4,000만원 집,<br>반셀프로 <span class="acc">2,300만원대</span>에 끝냈어요.</h1>
+    <div class="hero-meta">
+      <p class="sub">자재는 깎지 않고, 업체를 직접 부르고 일정을 짰어요.</p>
+      <div class="who"><div style="display: flex; flex-direction: column; line-height: 1.4"><b style="font-size: 14px">반값집 견적실</b><span style="font-size: 13px; color: #777777">1995년 준공 부천 32평 아파트에 사는 부부</span></div></div>
     </div>
-    <div><img src="img/hero.jpg" alt="반셀프로 바꾼 주방, 세로 타일과 흰 후드"></div>
   </section>
-  <div class="stats">
-    <div><b>23,848,330원</b><span>가전 빼고 실제로 낸 돈</span></div>
-    <div><b>12팀</b><span>직접 부르고 일정을 맞춘 업체</span></div>
-    <div><b>17일</b><span>철거부터 가구 입고까지</span></div>
+
+  <div class="hero-grid">
+    <div class="media">
+      <div class="media-bar"><span>같은 자리에서 찍은 주방</span><span class="num">17일 공사</span></div>
+      <div class="ba-hero">
+        <figure><img src="img/kitchen_before.jpg" alt="공사 전 주방, 연두 하부장과 회색 상판"><figcaption class="tag tag-before">공사 전</figcaption></figure>
+        <figure><img src="img/hero.jpg" alt="공사 후 주방, 세로 타일과 흰 후드"><figcaption class="tag tag-after">공사 후</figcaption></figure>
+      </div>
+    </div>
+    <div class="card">
+      <span class="dot">첫 집 인테리어를 앞둔 분을 위한 실전 기록</span>
+      <h3>견적부터 정산까지,<br>저희가 한 그대로 적었어요.</h3>
+      <p class="sub" style="font-size: 15px">업체 12팀을 부른 과정, 주고받은 문자, 공정별 정산표를 원 단위로 담았어요.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: #666666; padding-top: 4px"><b style="color: #111111">전자책 107쪽 + 실전 워크북</b><span>PDF · 엑셀</span></div>
+      <div class="price"><s style="color: #aaaaaa; font-size: 15px; margin-right: 8px">29,000원</s><b>19,000</b><span style="font-weight: 700">원</span></div>
+      <a href="#buy" class="btn btn-acc" data-ev="hero_cta" style="justify-content: space-between">입금하고 바로 받기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+      <a href="#preview" style="text-align: center; font-size: 14px; font-weight: 600; text-decoration: none; color: #333333">앞부분 8장 미리 보기 ↓</a>
+    </div>
+  </div>
+
+  <div class="steps-row">
+    <ol>
+      <li><span><b>01</b>턴키 견적 받기</span></li>
+      <li><span><b>02</b>업체 12팀 부르기</span></li>
+      <li><span><b>03</b>17일 공사</span></li>
+      <li><span><b>04</b>원 단위 정산</span></li>
+    </ol>
+    <a href="#book" style="font-size: 14px; color: #666666; text-decoration: none">책 구성 살펴보기 ↓</a>
   </div>
 </div>
 
-<section id="book" class="band"><div class="wrap sec split">
-  <div class="col">
-    <div class="head"><h2 class="h2">아낀 건 자재가 아니라 관리비였어요</h2>
-    <p class="lead">재건축 이야기가 나올지 몰라서 인테리어에 큰돈을 쓰기는 부담이었어요. 자재는 깎지 않았어요. 업체를 부르고, 일정을 짜고, 현장을 보는 일을 직접 했어요.</p></div>
-    <div class="list">
-      <div><h3>업체와 주고받은 문자 원문</h3><p>문자 866건 중 중요한 것을 골라 그대로 실었어요. 무엇을 어떻게 물어보면 되는지 따라 할 수 있어요.</p></div>
-      <div><h3>공정별 체크리스트와 순서</h3><p>철거부터 중문까지 공정마다 업체에 확인한 것, 그리고 일정이 겹쳤을 때 대처한 기록이에요.</p></div>
-      <div><h3>살아 보고 쓴 평가</h3><p>공정마다 잘한 것과 후회한 것을 붙였어요. 최근에 같은 조건으로 다시 받은 턴키 견적은 5,000~5,500만원이었어요.</p></div>
-    </div>
-  </div>
-  <div class="receipt">
-    <div class="rh"><b>얼마 들었냐면요</b><span>실제로 낸 돈 · 가전 제외 · 원 단위</span></div>
-    <ul><li><span>이케아 주방</span><i></i><span>5,801,700</span></li><li><span>도배</span><i></i><span>3,440,000</span></li><li><span>마루 22.8평</span><i></i><span>2,234,000</span></li><li><span>전기</span><i></i><span>1,967,500</span></li><li><span>철거</span><i></i><span>1,600,000</span></li><li><span>필름</span><i></i><span>1,050,000</span></li><li><span>중문</span><i></i><span>1,050,000</span></li><li><span>설비·도기 설치</span><i></i><span>990,000</span></li><li><span>타일 시공</span><i></i><span>850,000</span></li><li><span>도기 자재</span><i></i><span>737,000</span></li><li><span>온수분배기</span><i></i><span>700,000</span></li><li><span>목공</span><i></i><span>680,000</span></li><li><span>타일 자재</span><i></i><span>539,000</span></li><li class="muted"><span>직접 산 자재·소품·잡비</span><i></i><span>약 2,210,000</span></li></ul>
-    <div class="sum"><b>합계</b><b>23,848,330원</b></div>
-    <p class="foot">책에는 공정별 처음 견적과 실제로 낸 돈, 차이가 난 이유, 최근 시세로 다시 받은 견적까지 같이 있어요.</p>
-  </div>
-</div></section>
-
-<section id="before-after" class="wrap sec">
-  <div class="head"><h2 class="h2">같은 자리에서 찍은 공사 전과 후</h2><p class="lead">책에는 공간마다 이런 사진이 들어 있어요.</p></div>
-  <div class="ba">
-    <figure><img class="tall" src="img/b1.jpg" alt="거실 공사 전후" loading="lazy"><figcaption><b>거실</b> · 원목마루와 파벽돌 아트월을 걷고 다크브라운 강마루와 흰 벽으로</figcaption></figure>
-    <figure><img class="tall" src="img/b3.jpg" alt="안방 공사 전후" loading="lazy"><figcaption><b>안방</b> · 강마루와 실링팬을 달고, 붙박이장은 문짝을 그대로 살렸어요</figcaption></figure>
-    <figure><img src="img/b2.jpg" alt="주방 공사 전후" loading="lazy"><figcaption><b>주방</b> · 연두 하부장을 걷어내고 이케아 흰 주방, 세로 타일, 후드로</figcaption></figure>
-    <figure><img src="img/b4.jpg" alt="욕실 공사 전후" loading="lazy"><figcaption><b>욕실</b> · 타일은 그대로 두고, 유리 가림막 자리에 욕조를 넣고 도기만 새것으로</figcaption></figure>
-  </div>
-</section>
-
-<section class="dark"><div class="wrap sec split">
-  <div class="col">
-    <h2 class="h2">공사 전에 제일 무서웠던 네 가지, 이렇게 겪었어요</h2>
-    <div class="fears">
-      <div><span>01</span><p><b>추가금이 붙으면 어쩌지</b>붙었어요. 철거 견적 117만 5천원이 당일 160만원이 됐어요. 전기 정산서에 있던 하지 않은 공사 8만원은 잡아서 뺐어요.</p></div>
-      <div><span>02</span><p><b>일정이 틀어지면 어쩌지</b>철거하다 주방 천장이 무너졌고, 세 팀이 같은 날 겹쳤어요. 안 바꿔도 됐을 분배기에 70만원을 쓰기도 했어요.</p></div>
-      <div><span>03</span><p><b>좋은 업체는 어떻게 찾지</b>12팀을 어디서 찾았고 무엇을 보고 골랐는지, 거른 업체는 왜 걸렀는지 적었어요.</p></div>
-      <div><span>04</span><p><b>누가 미리 알려줬으면</b>체크리스트, 실제로 보낸 견적 요청 문자, 직접 그린 조명 도면을 그대로 실었어요.</p></div>
-    </div>
-  </div>
-  <div class="pics">
-    <figure><img class="topcrop" src="img/d3.jpg" alt="철거 업체와 주고받은 문자" loading="lazy"><figcaption>철거 업체와 주고받은 문자</figcaption></figure>
-    <figure><img src="img/d4.jpg" alt="철거 중 무너진 주방 천장" loading="lazy"><figcaption>철거 중 무너진 주방 천장</figcaption></figure>
-  </div>
-</div></section>
-
-<section id="preview" class="wrap sec">
-  <div class="pvhead">
-    <div class="head"><h2 class="h2">앞부분을 먼저 읽어 보세요</h2><p class="lead">표지, 목차, "결과부터 보여드릴게요" 편까지 책 앞부분을 그대로 넣었어요.</p></div>
-    <span class="note">107쪽 중 앞 8장 공개</span>
-  </div>
-  <div class="pv"><button type="button" aria-label="표지 크게 보기"><img src="img/p1.jpg" alt="표지" loading="lazy"></button><button type="button" aria-label="목차 크게 보기"><img src="img/p2.jpg" alt="목차" loading="lazy"></button><button type="button" aria-label="목차 크게 보기"><img src="img/p3.jpg" alt="목차" loading="lazy"></button><button type="button" aria-label="결과부터 보여드릴게요 크게 보기"><img src="img/p4.jpg" alt="결과부터 보여드릴게요" loading="lazy"></button><button type="button" aria-label="공간별 공사 전후 크게 보기"><img src="img/p5.jpg" alt="공간별 공사 전후" loading="lazy"></button><button type="button" aria-label="얼마 들었냐면요 크게 보기"><img src="img/p6.jpg" alt="얼마 들었냐면요" loading="lazy"></button><button type="button" aria-label="앞부분 7쪽 크게 보기"><img src="img/p7.jpg" alt="앞부분 7쪽" loading="lazy"></button><button type="button" aria-label="앞부분 8쪽 크게 보기"><img src="img/p8.jpg" alt="앞부분 8쪽" loading="lazy"></button></div>
-  <p class="hint">장을 누르면 크게 볼 수 있어요.</p>
-</section>
-
-<section id="workbook" class="band"><div class="wrap sec wb">
-  <img src="img/workbook.jpg" alt="실전 워크북 미리보기" loading="lazy">
-  <div>
-    <div class="head"><h2 class="h2">책을 우리 집에 바로 적용하는 워크북도 함께 드려요</h2><p class="lead">저희가 실제로 쓴 양식을 PDF와 엑셀로 정리했어요. 공정 순서대로 채우면 돼요.</p></div>
-    <div class="wbl"><div>콘셉트 · 집 진단 · 범위 결정표</div><div>공정 순서와 일정 캘린더</div><div>견적 비교·질문표, 요청 문자</div><div>업체 전달 시트, 현장 일지</div><div>검수 체크리스트</div><div>정산표 · A/S 기록</div></div>
-  </div>
-</div></section>
+<div class="line"></div>
 
 <section class="wrap sec">
-  <div class="head"><h2 class="h2">지금 이렇게 살고 있어요</h2><p class="lead">최근에 다시 찍은 사진이에요. 마루, 벽지, 간접등, 실링팬 모두 공사 때 그대로예요.</p></div>
-  <div class="two"><img src="img/c1.jpg" alt="지금의 안방" loading="lazy"><img src="img/e1.jpg" alt="초록 소파가 있는 거실과 중문" loading="lazy"></div>
-  <blockquote><p>"막막했던 부분들이 조금씩 보이기 시작했어요"</p><span>래피드 구매자 후기 · 별점 5점</span></blockquote>
+  <div class="sec-head">
+    <div class="left">
+      <span class="kicker">저희 집 실제 정산</span>
+      <h2 class="h2">아낀 건 자재가 아니라,<br>관리비였어요.</h2>
+    </div>
+    <p class="sub" style="max-width: 360px">재건축 이야기가 나올지 몰라서 큰돈은 부담이었어요. 도배는 실크 디아망, 마루는 노바마루 블랙라벨, 주방은 이케아 메토드예요.</p>
+  </div>
+  <div class="panel">
+    <div class="stats">
+      <div><span>가전 빼고 실제로 낸 돈</span><b>23,848,330<small>원</small></b></div>
+      <div><span>직접 부르고 일정을 맞춘 업체</span><b>12<small>팀</small></b></div>
+      <div><span>철거부터 가구 입고까지</span><b>17<small>일</small></b></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #dddddd; font-size: 14px; color: #777777">
+      <span>처음 받은 턴키 견적은 4,000~4,500만원이었어요. 최근에 같은 조건으로 다시 받은 견적은 5,000~5,500만원이에요.</span>
+      <a href="#receipt" style="font-weight: 700; color: #111111; text-decoration: none">공정별 금액 보기 +</a>
+    </div>
+  </div>
 </section>
 
-<section id="buy" class="buybg"><div class="wrap sec split">
-  <div class="buyl">
-    <h2 class="h2">입금하고 바로 받으세요</h2>
-    <ol class="steps">
-      <li><span>1</span><span>아래 계좌로 19,000원을 입금해 주세요.</span></li>
-      <li><span>2</span><span>입금자명과 이메일을 적고 "입금했어요"를 눌러요.</span></li>
-      <li><span>3</span><span>바로 전자책과 워크북을 받고, 같은 링크를 메일로도 보내 드려요.</span></li>
-    </ol>
-    <img src="img/cover.jpg" alt="전자책 표지" loading="lazy">
+<div class="line"></div>
+
+<section id="before-after" class="wrap sec">
+  <div class="sec-head">
+    <div class="left">
+      <span class="kicker">같은 자리, 공사 전과 후</span>
+      <h2 class="h2">이렇게 바뀌었어요.</h2>
+    </div>
+    <div class="aside"><p class="sub" style="font-size: 15px">책에는 공간마다<br><b style="color: #111111">이런 사진이 들어 있어요.</b></p></div>
   </div>
-  <div class="buy">
-    <div class="ph"><div><b>전자책 + 실전 워크북</b><small>PDF 107쪽 · 워크북 PDF·엑셀</small></div><div class="price"><s>29,000원</s><b id="price">19,000원</b></div></div>
-    <div class="acct"><small>입금 계좌</small><b id="acct">계좌 정보 준비 중</b><small id="holder"></small><button class="linkbtn" id="copyAcct" type="button">계좌번호 복사</button></div>
-    <form id="orderForm" novalidate>
-      <label>입금자명<input type="text" id="name" name="name" autocomplete="name" required></label>
-      <label>파일 받을 이메일<input type="email" id="email" name="email" autocomplete="email" inputmode="email" required></label>
-      <button class="btn full" type="submit" id="submitBtn">입금했어요</button>
-      <div class="msg" id="msg"></div>
-    </form>
+  <div class="ba">
+    <div class="ba-row">
+      <figure style="flex: 0.662 1 0">
+        <img src="img/b1.jpg" alt="거실 공사 전후">
+        <figcaption><b>거실</b><span>원목마루·파벽돌 아트월을 걷고 다크브라운 강마루와 흰 벽으로</span></figcaption>
+      </figure>
+      <figure style="flex: 0.662 1 0">
+        <img src="img/b3.jpg" alt="안방 공사 전후">
+        <figcaption><b>안방</b><span>강마루와 실링팬을 달고, 붙박이장은 문짝을 그대로 살렸어요</span></figcaption>
+      </figure>
+      <figure style="flex: 1.511 1 0">
+        <img src="img/b4.jpg" alt="욕실 공사 전후">
+        <figcaption><b>욕실</b><span>타일은 그대로, 유리 가림막 자리에 욕조를 넣고 도기만 새것으로</span></figcaption>
+      </figure>
+    </div>
+    <div class="ba-row">
+      <figure style="flex: 2.542 1 0">
+        <img src="img/b2.jpg" alt="주방 공사 전후">
+        <figcaption><b>주방</b><span>연두 하부장을 걷어내고 이케아 흰 주방, 세로 타일, 후드로</span></figcaption>
+      </figure>
+    </div>
   </div>
-</div></section>
+</section>
+
+<div class="line"></div>
+
+<section id="book" class="wrap sec">
+  <div class="sec-head">
+    <div class="left">
+      <span class="kicker">전자책 107쪽에 담은 것</span>
+      <h2 class="h2">견적부터 정산까지,<br>저희가 쓴 자료를 그대로 담았어요.</h2>
+    </div>
+  </div>
+  <div class="tiles">
+    <div class="tile">
+      <span class="num">01</span>
+      <h3>원 단위 정산표</h3>
+      <p>공정별 처음 견적과 실제로 낸 돈, 차이가 난 이유까지 표로 정리했어요.</p>
+    </div>
+    <div class="tile">
+      <span class="num">02</span>
+      <h3>업체와 주고받은 문자 원문</h3>
+      <p>문자 866건 중 중요한 것을 골라 그대로 실었어요. 무엇을 어떻게 물어볼지 따라 할 수 있어요.</p>
+    </div>
+    <div class="tile">
+      <span class="num">03</span>
+      <h3>공정별 체크리스트</h3>
+      <p>철거부터 중문까지 공정마다 확인한 것, 순서, 일정이 겹쳤을 때 대처한 기록이에요.</p>
+    </div>
+    <div class="tile">
+      <span class="num">04</span>
+      <h3>살아 보고 쓴 평가와 재견적</h3>
+      <p>공정마다 잘한 것과 후회한 것을 붙였어요. 최근 시세로 다시 받은 견적과도 비교했어요.</p>
+    </div>
+  </div>
+
+  <div id="receipt" class="panel" style="margin-top: clamp(40px, 5cqi, 64px)">
+    <div class="rc">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <span class="kicker">실제 정산서 일부</span>
+        <h3 style="font-size: clamp(24px, 2.8cqi, 34px); font-weight: 700; line-height: 1.25; letter-spacing: -0.045em">어디에 얼마 들었는지,<br>가감 없이 공개해요.</h3>
+        <p class="sub" style="font-size: 15px">가전을 뺀 금액이에요. 책에는 공정별 처음 견적과 차이가 난 이유, 최근 시세로 다시 받은 견적까지 같이 있어요.</p>
+      </div>
+      <div>
+        <ul>
+          <li><span>이케아 주방</span><span>5,801,700</span></li>
+          <li><span>도배</span><span>3,440,000</span></li>
+          <li><span>마루 22.8평</span><span>2,234,000</span></li>
+          <li><span>전기</span><span>1,967,500</span></li>
+          <li><span>철거</span><span>1,600,000</span></li>
+          <li><span>필름 · 중문</span><span>각 1,050,000</span></li>
+          <li><span>설비·도기 설치</span><span>990,000</span></li>
+          <li><span>타일 시공 · 자재</span><span>850,000 · 539,000</span></li>
+          <li><span>도기 자재</span><span>737,000</span></li>
+          <li><span>온수분배기</span><span>700,000</span></li>
+          <li><span>목공</span><span>680,000</span></li>
+          <li style="color: #777777"><span>직접 산 자재·소품·잡비</span><span style="font-weight: 500">약 2,210,000</span></li>
+        </ul>
+        <div class="total"><b>합계</b><b class="num acc" style="font-size: clamp(26px, 3cqi, 34px); letter-spacing: -0.03em">23,848,330<span style="font-size: 17px">원</span></b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top: 20px">
+    <div class="fears">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <h3 style="font-size: clamp(24px, 2.8cqi, 34px); font-weight: 700; line-height: 1.25; letter-spacing: -0.045em">시공 전 가장 걱정됐던 부분을<br>해결한 과정을 담았어요.</h3>
+        </div>
+        <div>
+          <div class="fear"><span>01</span><div><h3>추가금이 붙으면 어쩌지</h3><p>붙었어요. 철거 견적 117만 5천원이 당일 160만원이 됐어요. 하지 않은 공사 8만원은 잡아서 뺐어요.</p></div></div>
+          <div class="fear"><span>02</span><div><h3>일정이 틀어지면 어쩌지</h3><p>철거하다 주방 천장이 무너졌고, 세 팀이 같은 날 겹쳤어요.</p></div></div>
+          <div class="fear"><span>03</span><div><h3>좋은 업체는 어떻게 찾지</h3><p>12팀을 어디서 찾았고 무엇을 보고 골랐는지, 거른 업체는 왜 걸렀는지 적었어요.</p></div></div>
+          <div class="fear"><span>04</span><div><h3>누가 미리 알려줬으면</h3><p>체크리스트, 실제로 보낸 견적 요청 문자, 직접 그린 조명 도면을 실었어요.</p></div></div>
+        </div>
+      </div>
+      <div class="fear-pics">
+        <figure><img src="img/d4.jpg" alt="철거 중 무너진 주방 천장"><span>철거 중 무너진 천장</span></figure>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#999999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        <figure><img class="top" src="img/d3.jpg" alt="철거 업체와 주고받은 문자"><span>바로 업체와 나눈 문자</span></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="line"></div>
+
+<section id="preview" class="wrap sec">
+  <div class="sec-head">
+    <div class="left">
+      <span class="kicker">앞부분 미리 보기</span>
+      <h2 class="h2">사기 전에<br>먼저 읽어 보세요.</h2>
+    </div>
+    <div class="aside"><p class="sub" style="font-size: 15px">표지, 목차, 결과부터 보여드리는 편까지<br><b style="color: #111111">앞 8장을 그대로 넣었어요.</b></p></div>
+  </div>
+  <div class="reader">
+    <img class="page-big" id="pvBig" src="img/p1.jpg" alt="표지" style="cursor: zoom-in">
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <div class="pager">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <b class="num" style="font-size: clamp(30px, 3.4cqi, 40px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1"><span id="pvCount">1 / 8</span></b>
+          <span style="font-size: 14px; color: #777777">107쪽 중 앞 8장 공개</span>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <button class="icon-btn" id="pvPrev" type="button" aria-label="이전 장"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+          <button class="icon-btn" id="pvNext" type="button" aria-label="다음 장"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+        </div>
+      </div>
+      <div class="thumbs">
+        <button class="thumb" type="button" data-i="0" aria-label="표지"><img src="img/p1.jpg" alt="표지" loading="lazy"></button><button class="thumb" type="button" data-i="1" aria-label="목차 1"><img src="img/p2.jpg" alt="목차 1" loading="lazy"></button><button class="thumb" type="button" data-i="2" aria-label="목차 2"><img src="img/p3.jpg" alt="목차 2" loading="lazy"></button><button class="thumb" type="button" data-i="3" aria-label="결과부터 보여드릴게요"><img src="img/p4.jpg" alt="결과부터 보여드릴게요" loading="lazy"></button><button class="thumb" type="button" data-i="4" aria-label="공간별 공사 전후"><img src="img/p5.jpg" alt="공간별 공사 전후" loading="lazy"></button><button class="thumb" type="button" data-i="5" aria-label="얼마 들었냐면요"><img src="img/p6.jpg" alt="얼마 들었냐면요" loading="lazy"></button><button class="thumb" type="button" data-i="6" aria-label="앞부분 7"><img src="img/p7.jpg" alt="앞부분 7" loading="lazy"></button><button class="thumb" type="button" data-i="7" aria-label="앞부분 8"><img src="img/p8.jpg" alt="앞부분 8" loading="lazy"></button>
+      </div>
+      <a href="#buy" class="btn btn-dark" style="align-self: flex-start">나머지 99쪽 받기</a>
+    </div>
+  </div>
+</section>
+
+<section id="workbook" class="wrap" style="padding-bottom: clamp(72px, 8cqi, 112px)">
+  <div class="panel">
+    <div class="wb">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <span class="kicker">함께 드려요</span>
+        <h3 style="font-size: clamp(26px, 3.2cqi, 40px); font-weight: 700; line-height: 1.22; letter-spacing: -0.045em">책을 우리 집에 바로 적용하는<br>실전 워크북.</h3>
+        <p class="sub" style="font-size: 15px">저희가 실제로 쓴 양식을 PDF와 엑셀로 정리했어요. 공정 순서대로 채우면 돼요.</p>
+        <ul class="checks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>콘셉트 · 집 진단 · 범위 결정표</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>공정 순서와 일정 캘린더</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>견적 비교·질문표, 견적 요청 문자</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>업체 전달 시트, 현장 일지, 검수 체크리스트</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>정산표 · A/S 기록</li>
+        </ul>
+      </div>
+      <img src="img/workbook.jpg" alt="실전 워크북 미리보기" style="width: 100%; border-radius: 10px; border: 1px solid #e3e3e3">
+    </div>
+  </div>
+</section>
+
+<div class="line"></div>
+
+<section class="wrap sec">
+  <div class="sec-head">
+    <div class="left">
+      <h2 class="h2">공사 때 그대로,<br>잘 살고 있어요.</h2>
+    </div>
+    <div class="aside"><p class="sub" style="font-size: 15px">최근에 다시 찍은 사진이에요.<br><b style="color: #111111">마루, 벽지, 간접등, 실링팬 모두 그대로예요.</b></p></div>
+  </div>
+  <div class="life">
+    <img src="img/e1.jpg" alt="초록 소파가 있는 거실과 중문">
+    <img src="img/c1.jpg" alt="지금의 안방">
+  </div>
+  <div class="reviews">
+    <div class="review">
+      <div class="stars" aria-label="5점 만점에 5점">★★★★★</div>
+      <p>반셀프 시작이 막막했는데 어떻게 접근하고 시작해야 하는지 자신강 이 붙었습니다. 시간이 여유가 있어서 천천히 공부해야겠습니다. 감사합니다.</p>
+      <span>sof**** · 래피드 구매 후기</span>
+    </div>
+    <div class="review">
+      <div class="stars" aria-label="5점 만점에 5점">★★★★★</div>
+      <p>막막했던 부분들이 조금씩 보이기 시작했어요 감사합니다</p>
+      <span>yea**** · 래피드 구매 후기</span>
+    </div>
+  </div>
+</section>
+
+<section id="buy" style="background: #f4f4f4; border-top: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8">
+  <div class="wrap sec">
+    <div class="buy">
+      <div class="buy-l">
+                <h2 class="h2" style="color: #ffffff">입금하고,<br>바로 받으세요.</h2>
+        <div class="price" style="color: #ffffff"><b>19,000</b><span style="font-weight: 700">원</span></div>
+        <span style="font-size: 14px; color: #a9a9ad; margin-top: -8px">전자책 PDF 107쪽 + 실전 워크북(PDF·엑셀)</span>
+        <ol class="nsteps">
+          <li><span>1</span><span>오른쪽 계좌로 19,000원 입금</span></li>
+          <li><span>2</span><span>입금자명과 이메일을 적고 "입금했어요"</span></li>
+          <li><span>3</span><span>바로 받고, 같은 링크를 메일로도 받기</span></li>
+        </ol>
+        <div style="border-top: 1px solid rgba(255,255,255,0.14); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #a9a9ad">
+          <span>파일이 열리지 않거나 설명과 다르면 3일 안에 연락 주세요.</span>
+          <span>문의 인스타그램 @banjip.lab</span>
+        </div>
+      </div>
+      <div class="buy-r">
+        <div style="display: flex; gap: 16px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #e3e3e3">
+          <img src="img/cover.jpg" alt="전자책 표지" style="width: 52px; flex: 0 0 52px; border-radius: 3px; box-shadow: 0 4px 12px rgba(0,0,0,0.15)">
+          <div style="display: flex; flex-direction: column; min-width: 0; line-height: 1.4">
+            <span style="font-size: 13px; color: #888888">지금 구매하는 상품</span>
+            <b style="font-size: 17px; letter-spacing: -0.03em">턴키 반값으로 원하는 집 만들기</b>
+          </div>
+        </div>
+        <div class="acct">
+          <span style="font-size: 13px; color: #777777">입금 계좌</span>
+          <b class="num" id="acct" style="font-size: clamp(17px, 1.9cqi, 20px); letter-spacing: -0.02em">계좌 정보 준비 중</b>
+          <span style="font-size: 13px; color: #777777"><span id="holder"></span> · <button class="linkbtn" id="copyAcct" type="button">계좌번호 복사</button></span>
+        </div>
+        <form id="orderForm" novalidate style="display: flex; flex-direction: column; gap: 20px">
+          <label class="field"><span>입금자명</span><input type="text" id="name" name="name" autocomplete="name" placeholder="홍길동" required></label>
+          <label class="field"><span>파일 받을 이메일</span><input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required></label>
+          <button class="btn btn-acc" type="submit" id="submitBtn" style="width: 100%">입금했어요</button>
+          <div class="msg" id="msg"></div>
+        </form>
+        <span style="text-align: center; font-size: 13px; color: #888888">입금 확인 후 이메일로 파일을 보내 드려요</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="faq" class="wrap sec faq">
-  <h2 class="h2">사기 전에 알아 두시면 좋아요</h2>
-  <div class="list">
-    <div><h3>저희 집은 평수랑 지역이 달라요</h3><p>금액은 그대로 맞지 않을 거예요. 그래서 금액보다 비율과 이유를 적었어요. 어디에 얼마가 들고, 어디서 견적이 달라지는지는 같아요.</p></div>
-    <div><h3>인테리어를 하나도 몰라도 읽을 수 있나요</h3><p>저희도 처음이었어요. 업체에 보낸 문자를 그대로 실어서 무엇을 어떻게 물어보면 되는지 따라 하실 수 있어요.</p></div>
-    <div><h3>이런 분께는 맞지 않아요</h3><p>샷시·확장·시스템 에어컨까지 하실 분, 직접 시공하는 셀프 인테리어 방법을 찾는 분, 공사 기간에 현장을 한 번도 못 보실 분께는 맞지 않아요.</p></div>
-    <div><h3>환불되나요</h3><p>디지털 파일이라 받으신 뒤에는 환불이 어려워요. 파일이 열리지 않거나 설명과 다르면 받으신 날부터 3일 안에 연락 주세요. 확인하고 환불해 드려요.</p></div>
+  <div style="display: flex; flex-direction: column; gap: 16px">
+    <span class="kicker">자주 묻는 질문</span>
+    <h2 class="h2">사기 전에,<br>궁금한 것들.</h2>
+    <a href="#buy" style="font-size: 14px; color: #555555">찾는 답이 없으면 인스타그램 DM으로 물어보세요</a>
+  </div>
+  <div class="faq-list">
+    <details open>
+      <summary><small>01</small><span>저희 집은 평수랑 지역이 달라요</span></summary>
+      <p>금액은 그대로 맞지 않을 거예요. 그래서 금액보다 비율과 이유를 적었어요. 어디에 얼마가 들고, 어디서 견적이 달라지는지는 같아요.</p>
+    </details>
+    <details>
+      <summary><small>02</small><span>인테리어를 하나도 몰라도 읽을 수 있나요</span></summary>
+      <p>저희도 처음이었어요. 업체에 보낸 문자를 그대로 실어서 무엇을 어떻게 물어보면 되는지 따라 하실 수 있어요.</p>
+    </details>
+    <details>
+      <summary><small>03</small><span>이런 분께는 맞지 않아요</span></summary>
+      <p>샷시·확장·시스템 에어컨까지 하실 분, 직접 시공하는 셀프 인테리어 방법을 찾는 분, 공사 기간에 현장을 한 번도 못 보실 분께는 맞지 않아요.</p>
+    </details>
+    <details>
+      <summary><small>04</small><span>환불되나요</span></summary>
+      <p>디지털 파일이라 받으신 뒤에는 환불이 어려워요. 파일이 열리지 않거나 설명과 다르면 받으신 날부터 3일 안에 연락 주세요. 확인하고 환불해 드려요.</p>
+    </details>
   </div>
 </section>
-</main>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="미리보기 크게 보기">
-  <div class="bar">
-    <button type="button" id="lbPrev" aria-label="이전 장"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <span id="lbCount">1 / 8</span>
-    <button type="button" id="lbNext" aria-label="다음 장"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-    <button type="button" id="lbClose">닫기</button>
-  </div>
-  <img id="lbImg" src="img/p1.jpg" alt="">
+<footer class="wrap foot">
+  <div style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 16px; color: #111111; letter-spacing: -0.04em">반값집 견적실</b><span>32평 구축 반셀프, 실제로 2,300만원대 들었어요.</span></div>
+  <div style="display: flex; flex-direction: column; gap: 4px"><span>운영 큐인사이드</span><span>인스타그램 @banjip.lab · 블로그 blog.naver.com/banjiplab</span></div>
+</footer>
+
+<div class="buybar">
+  <div style="display: flex; flex-direction: column; line-height: 1.3"><b class="num" style="font-size: 18px; font-weight: 700">19,000원</b><span style="font-size: 12px; color: #777777">전자책 + 워크북</span></div>
+  <a href="#buy" data-ev="sticky_cta" class="btn btn-acc btn-sm" style="min-height: 44px; padding: 0 24px">입금하고 받기</a>
+</div>
+
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
     <div class="mt"><b>전자책 + 워크북</b><button class="x" id="mClose" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <h3 id="mTitle">파일이 열렸어요</h3>
-    <p style="color:var(--sub)">지금 바로 받으실 수 있어요. 같은 링크를 <span id="mEmail"></span> 메일로도 보내 드렸어요.</p>
+    <p style="color:#555555">지금 바로 받으실 수 있어요. 같은 링크를 <span id="mEmail"></span> 메일로도 보내 드렸어요.</p>
     <div class="dl"><a id="dlEbook" href="#" target="_blank" rel="noopener">전자책 PDF 받기</a><a id="dlWb" class="sec" href="#" target="_blank" rel="noopener">워크북 (PDF + 엑셀) 받기</a></div>
     <div class="paybox">
       <div>아직 입금 전이라면 이 계좌로 입금해 주세요. 이미 입금했다면 다시 입금하지 않아도 돼요.</div>
@@ -343,12 +611,10 @@ footer b{color:var(--dink);font-size:16px;margin-bottom:4px}
   </div>
 </div>
 
-<div class="sticky"><div><b>19,000원</b> <small>전자책 + 워크북</small></div><a class="btn" href="#buy" data-ev="sticky_cta">받기</a></div>
-
-<footer><div class="wrap">
-  <div><b>반값집 견적실</b><span>32평 구축 반셀프, 실제로 2,300만원대 들었어요.</span></div>
-  <div><span>운영 큐인사이드</span><span>문의 인스타그램 @banjip.lab · 블로그 blog.naver.com/banjiplab</span></div>
-</div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="미리보기 크게 보기">
+  <div class="bar"><button type="button" id="lbPrev" aria-label="이전 장">&#8249;</button><span id="lbCount">1 / 8</span><button type="button" id="lbNext" aria-label="다음 장">&#8250;</button><button type="button" id="lbClose">닫기</button></div>
+  <img id="lbImg" src="img/p1.jpg" alt="">
+</div>
 
 <script>
 (function(){
@@ -373,7 +639,7 @@ footer b{color:var(--dink);font-size:16px;margin-bottom:4px}
   document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){track('InitiateCheckout');});});
 
   var form=document.getElementById('orderForm'),msg=document.getElementById('msg'),btn=document.getElementById('submitBtn');
-  function show(cls,text){msg.className='msg '+cls;msg.textContent=text;}
+  function say(cls,text){msg.className='msg '+cls;msg.textContent=text;}
   var modal=document.getElementById('modal');
   function copyAcct(btn){var t=ACC;if(!t)return;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent='복사됨';},function(){});}
   document.getElementById('mCopy').addEventListener('click',function(){copyAcct(this);});
@@ -384,8 +650,8 @@ footer b{color:var(--dink);font-size:16px;margin-bottom:4px}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=form.name.value.trim(),email=form.email.value.trim();
-    if(!name){show('err','입금자명을 적어 주세요.');return;}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){show('err','이메일 주소를 다시 확인해 주세요.');return;}
+    if(!name){say('err','입금자명을 적어 주세요.');return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say('err','이메일 주소를 다시 확인해 주세요.');return;}
     msg.className='msg';
     if(C.SCRIPT_URL){
       var body=new URLSearchParams({name:name,email:email,ref:location.search.slice(1)});
@@ -397,16 +663,20 @@ footer b{color:var(--dink);font-size:16px;margin-bottom:4px}
     btn.textContent='다시 받기';
     track('Purchase',{value:19000,currency:'KRW'});
   });
-  // 미리보기 크게 보기
+  // 미리보기
+  var thumbs=[].slice.call(document.querySelectorAll('.thumb')),big=document.getElementById('pvBig'),cnt=document.getElementById('pvCount'),cur=0;
   var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCount=document.getElementById('lbCount');
-  var pages=[].slice.call(document.querySelectorAll('.pv button'));var cur=0;
-  function showPage(i){cur=(i+pages.length)%pages.length;var im=pages[cur].querySelector('img');lbImg.src=im.getAttribute('src');lbImg.alt=im.alt;lbCount.textContent=(cur+1)+' / '+pages.length;}
-  pages.forEach(function(b,i){b.addEventListener('click',function(){showPage(i);lb.classList.add('open');});});
-  document.getElementById('lbPrev').addEventListener('click',function(){showPage(cur-1);});
-  document.getElementById('lbNext').addEventListener('click',function(){showPage(cur+1);});
+  function show(i){cur=(i+thumbs.length)%thumbs.length;var im=thumbs[cur].querySelector('img');big.src=im.getAttribute('src');big.alt=im.alt;lbImg.src=big.src;lbImg.alt=im.alt;cnt.textContent=lbCount.textContent=(cur+1)+' / '+thumbs.length;thumbs.forEach(function(t,j){t.style.outline=j===cur?'2px solid #111111':'1px solid #e3e3e3';t.style.outlineOffset='-1px';t.style.opacity=j===cur?1:.65;});}
+  thumbs.forEach(function(t,i){t.addEventListener('click',function(){show(i);});});
+  document.getElementById('pvPrev').addEventListener('click',function(){show(cur-1);});
+  document.getElementById('pvNext').addEventListener('click',function(){show(cur+1);});
+  big.addEventListener('click',function(){lb.classList.add('open');});
+  document.getElementById('lbPrev').addEventListener('click',function(){show(cur-1);});
+  document.getElementById('lbNext').addEventListener('click',function(){show(cur+1);});
   document.getElementById('lbClose').addEventListener('click',function(){lb.classList.remove('open');});
   lb.addEventListener('click',function(e){if(e.target===lb||e.target===lbImg)lb.classList.remove('open');});
-  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')showPage(cur-1);if(e.key==='ArrowRight')showPage(cur+1);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open');modal.classList.remove('open');}if(!lb.classList.contains('open'))return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+  show(0);
 })();
 </script>
 </body>
