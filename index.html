@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>턴키 반값으로 원하는 집 만들기 | 반값집 견적실</title>
+<meta name="description" content="32평 구축 아파트, 턴키 견적 4,000만원 집을 반셀프로 2,300만원대에 끝낸 실전 기록. 정산표·견적 문자 원문·워크북까지.">
+<meta property="og:title" content="턴키 견적 4,000만원 집, 반셀프로 2,300만원대에 끝냈어요">
+<meta property="og:description" content="32평 구축 반셀프 인테리어 실전 기록 전자책 107쪽 + 실전 워크북">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script>
+/* ===== 설정: 여기만 채우면 돼요 ===== */
+window.CONFIG = {
+  // 구글 앱스 스크립트 웹 앱 주소 (setup.md 3단계에서 복사)
+  SCRIPT_URL: "",
+  // 입금 계좌: 직접 입력해 주세요. 예) "OO은행 000-000000-00-000 (예금주 OOO)"
+  ACCOUNT: "",
+  // 메타 픽셀 ID (없으면 비워 두세요)
+  PIXEL_ID: "",
+  PRICE: "19,000원"
+};
+</script>
+<style>
+:root{--bg:#faf5f2;--card:#fff;--ink:#1f1a17;--sub:#6e6862;--line:#e6ded7;--acc:#c2410c;--green:#224234;--soft:#f2ebe5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.7;word-break:keep-all}
+img{max-width:100%;display:block}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;background:#222 url(img/hero.jpg) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(12,10,9,.85) 100%)}
+.hero .wrap{position:relative;padding-top:40px;padding-bottom:48px;width:100%}
+.brand{font-size:13px;letter-spacing:.08em;opacity:.85;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,8vw,44px);line-height:1.3;margin:0 0 14px;font-weight:700;text-wrap:balance}
+.hero p{margin:0 0 22px;opacity:.9}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:12px;border:0;font-size:17px;cursor:pointer;font-family:inherit}
+.btn.full{width:100%;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:28px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:22px;line-height:1.3}
+.stat span{color:var(--sub);font-size:14px}
+section{padding:56px 0 8px}
+h2{font-size:24px;line-height:1.4;margin:0 0 16px;text-wrap:balance}
+h3{font-size:18px;margin:26px 0 6px}
+.lead{color:var(--sub);margin:0 0 18px}
+.fig{margin:14px 0 22px}
+.fig img{border-radius:12px;border:1px solid var(--line);background:#fff}
+.fig figcaption{color:var(--sub);font-size:14px;margin-top:8px}
+ul.clean{padding-left:20px;margin:10px 0}
+ul.clean li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 12px;margin:14px 0}
+.quote{background:var(--green);color:#fff;border-radius:16px;padding:22px}
+.quote p{margin:0 0 6px;font-size:18px;font-weight:600}
+.quote small{opacity:.8}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.buy{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:24px;margin:20px 0 40px}
+.price{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px}
+.price s{color:var(--sub)}
+.price b{font-size:30px}
+.acct{background:var(--soft);border-radius:12px;padding:14px 16px;margin:12px 0 18px;font-weight:600}
+.acct .copy{margin-left:8px;font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:inherit}
+label{display:block;font-size:14px;color:var(--sub);margin:12px 0 6px}
+input[type=text],input[type=email]{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);font-size:16px;font-family:inherit;background:#fff}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--sub);margin:14px 0 18px}
+.agree input{margin-top:5px}
+.msg{margin-top:14px;padding:14px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#e9f5ee;color:#1d5c3a}
+.msg.err{display:block;background:#fdecea;color:#9b2c1f}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(250,245,242,.96);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:10}
+.sticky b{font-size:17px}
+.sticky .btn{padding:12px 20px;font-size:16px}
+footer{color:var(--sub);font-size:13px;padding:30px 0 110px;border-top:1px solid var(--line);margin-top:30px}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">반값집 견적실 · 반셀프 인테리어 실전 기록</div>
+    <h1>턴키 견적 4,000만원 집,<br>반셀프로 2,300만원대에 끝냈어요</h1>
+    <p>1995년 준공 부천 32평 구축 아파트. 업체 12팀을 직접 부르고 17일 만에 끝낸 과정을 정산표와 문자 원문으로 보여드려요.</p>
+    <a class="btn" href="#buy" data-ev="hero_cta">전자책 + 워크북 받기</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="stats">
+  <div class="stat"><b>23,848,330원</b><span>가전 빼고 실제로 낸 돈</span></div>
+  <div class="stat"><b>12팀</b><span>직접 부른 업체</span></div>
+  <div class="stat"><b>17일</b><span>철거부터 가구 입고까지</span></div>
+  <div class="stat"><b>5주</b><span>직장 다니면서 준비한 기간</span></div>
+</div>
+
+<section>
+  <h2>아낀 건 자재가 아니라 관리비였어요</h2>
+  <p>2023년에 받은 턴키 견적은 4,000~4,500만원이었어요. 재건축 이야기가 나올지 몰라서, 인테리어에 큰돈을 쓰기는 부담이었어요.</p>
+  <p>그래서 반셀프로 했어요. 자재는 깎지 않았어요. 도배는 실크 디아망, 마루는 노바마루 블랙라벨, 주방은 이케아 메토드예요. 업체를 부르고 일정을 짜고 현장을 보는 일을 직접 했어요.</p>
+  <figure class="fig"><img src="img/d2.jpg" alt="공정별 실제 지출 정산표" loading="lazy"><figcaption>공정별로 실제로 낸 돈. 책에는 처음 견적과 차이가 난 이유까지 원 단위로 있어요.</figcaption></figure>
+</section>
+
+<section>
+  <h2>공사 전과 후</h2>
+  <p class="lead">같은 자리에서 찍은 사진이에요. 책에는 공간마다 이런 사진이 들어 있어요.</p>
+  <figure class="fig"><img src="img/b1.jpg" alt="거실 공사 전후" loading="lazy"><figcaption>거실. 원목마루·파벽돌 아트월을 걷고 다크브라운 강마루와 흰 벽으로.</figcaption></figure>
+  <figure class="fig"><img src="img/b2.jpg" alt="주방 공사 전후" loading="lazy"><figcaption>주방. 연두색 하부장을 걷어내고 이케아 흰 주방, 세로 타일, 후드로.</figcaption></figure>
+  <figure class="fig"><img src="img/b3.jpg" alt="안방 공사 전후" loading="lazy"><figcaption>안방. 강마루와 실링팬. 붙박이장은 문짝을 그대로 살렸어요.</figcaption></figure>
+  <figure class="fig"><img src="img/b4.jpg" alt="욕실 공사 전후" loading="lazy"><figcaption>욕실. 타일은 그대로, 유리 가림막 자리에 욕조를 넣고 도기만 새것으로.</figcaption></figure>
+  <figure class="fig"><img src="img/b5.jpg" alt="현관문 공사 전후" loading="lazy"><figcaption>현관문 안쪽. 문은 바꾸지 않고 초록 필름만 붙였어요.</figcaption></figure>
+</section>
+
+<section>
+  <h2>3년째 이렇게 살고 있어요</h2>
+  <p class="lead">2026년 12월에 다시 찍은 사진이에요. 마루·벽지·간접등·실링팬 모두 공사 때 그대로예요.</p>
+  <figure class="fig"><img src="img/c1.jpg" alt="3년째 안방" loading="lazy"></figure>
+  <figure class="fig"><img src="img/e1.jpg" alt="중문까지 단 거실" loading="lazy"><figcaption>입주 일주일 뒤 중문까지 달고 끝난 거실이에요.</figcaption></figure>
+</section>
+
+<section>
+  <h2>공사 전에 제일 무서웠던 네 가지, 이렇게 겪었어요</h2>
+  <h3>1. 추가금이 붙으면 어쩌지?</h3>
+  <p>붙었어요. 철거 견적 117만 5천원이 당일 160만원이 됐어요. 전기 정산서에는 하지도 않은 공사 8만원이 끼어 있어서 잡아서 뺐어요.</p>
+  <figure class="fig"><img src="img/d3.jpg" alt="철거 업체와 주고받은 문자" loading="lazy"><figcaption>철거 업체와 실제로 주고받은 문자</figcaption></figure>
+  <h3>2. 일정이 틀어지면 어쩌지?</h3>
+  <p>철거하다 주방 천장이 무너졌고, 세 팀이 같은 날 겹쳤고, 도배하는 3일 동안 저는 출장 중이었어요. 안 바꿔도 됐을 분배기에 70만원을 쓰기도 했어요.</p>
+  <figure class="fig"><img src="img/d4.jpg" alt="철거 때 무너진 주방 천장" loading="lazy"></figure>
+  <h3>3. 좋은 업체는 어떻게 찾지?</h3>
+  <p>12팀을 어디서 찾았고 무엇을 보고 골랐는지, 거른 업체는 왜 걸렀는지 적었어요.</p>
+  <h3>4. 누가 미리 알려줬으면…</h3>
+  <p>공정마다 업체에 물어보고 확인한 체크리스트, 실제로 보낸 견적 요청 문자, 직접 그린 조명 도면을 그대로 실었어요.</p>
+  <figure class="fig"><img src="img/d5.jpg" alt="공정별 확인 체크리스트" loading="lazy"></figure>
+</section>
+
+<section>
+  <h2>다른 인테리어 책과 다른 점</h2>
+  <ul class="clean">
+    <li>돈을 원 단위까지 공개해요. 공정별 처음 견적, 실제로 낸 돈, 차이가 난 이유까지요.</li>
+    <li>업체와 주고받은 문자 866건 중 중요한 것을 골라 원문 그대로 실었어요.</li>
+    <li>3년 살아 보고 썼어요. 공정마다 잘한 것과 후회한 것을 붙였어요.</li>
+    <li>2026년에 같은 조건으로 다시 견적을 받았어요. 턴키는 5,000~5,500만원이 됐어요.</li>
+  </ul>
+  <figure class="fig"><img src="img/d6.jpg" alt="2026년 재견적 비교" loading="lazy"></figure>
+</section>
+
+<section>
+  <h2>실전 워크북도 같이 드려요</h2>
+  <p class="lead">책을 읽고 바로 우리 집에 적용할 수 있게, 저희가 쓴 양식을 그대로 정리했어요. PDF와 엑셀 두 가지로 드려요.</p>
+  <ul class="clean">
+    <li>콘셉트·집 진단·범위 결정표</li>
+    <li>공정 순서와 일정 캘린더</li>
+    <li>공정별 견적 비교·질문표, 견적 요청 문자 템플릿</li>
+    <li>업체 전달 시트, 현장 일지, 추가금 기록</li>
+    <li>검수 체크리스트, 정산표, A/S 기록</li>
+  </ul>
+  <figure class="fig"><img src="img/workbook.jpg" alt="워크북 미리보기" loading="lazy"></figure>
+</section>
+
+<section>
+  <div class="quote"><p>"막막했던 부분들이 조금씩 보이기 시작했어요"</p><small>구매자 후기 ★5</small></div>
+</section>
+
+<section>
+  <h2>이런 분께 맞아요</h2>
+  <ul class="clean"><li>첫 집 인테리어를 앞둔 30대 부부</li><li>구축 30평대, 샷시·확장은 하지 않을 분</li></ul>
+  <h2 style="margin-top:28px">이런 분께는 맞지 않아요</h2>
+  <ul class="clean"><li>샷시·확장·시스템 에어컨까지 하실 분 (저희가 안 해서 책에 없어요)</li><li>직접 시공하는 셀프 인테리어 방법을 찾는 분</li><li>공사 기간에 현장을 한 번도 못 보실 분</li></ul>
+</section>
+
+<section class="faq">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>저희 집은 평수랑 지역이 달라요.</summary><p>금액은 그대로 맞지 않을 거예요. 그래서 금액보다 비율과 이유를 적었어요. 어디에 얼마가 들고, 어디서 견적이 달라지는지는 같아요.</p></details>
+  <details><summary>인테리어를 하나도 몰라도 읽을 수 있나요?</summary><p>저희도 처음이었어요. 업체에 보낸 문자를 그대로 실어서, 무엇을 어떻게 물어보면 되는지 따라 하실 수 있어요.</p></details>
+  <details><summary>파일은 어떻게 받나요?</summary><p>입금하신 뒤 아래 칸에 입금자명과 이메일을 적고 "입금했어요"를 누르면, 바로 그 이메일로 전자책과 워크북 다운로드 링크를 보내 드려요. 메일이 안 보이면 스팸함도 확인해 주세요.</p></details>
+  <details><summary>환불되나요?</summary><p>디지털 파일이라 받으신 뒤에는 환불이 어려워요. 파일이 열리지 않거나 설명과 다르면 받으신 날부터 3일 안에 메일로 연락 주세요. 확인하고 환불해 드려요.</p></details>
+</section>
+
+<section id="buy">
+  <div class="buy">
+    <h2 style="margin-bottom:4px">전자책 + 실전 워크북</h2>
+    <p class="lead" style="margin:0">PDF 107쪽 · 워크북 PDF·엑셀</p>
+    <div class="price"><s>29,000원</s><b id="price">19,000원</b></div>
+    <ol class="clean">
+      <li>아래 계좌로 입금해 주세요.</li>
+      <li>입금자명과 이메일을 적고 "입금했어요"를 눌러 주세요.</li>
+      <li>바로 이메일로 다운로드 링크를 보내 드려요.</li>
+    </ol>
+    <div class="acct"><span id="acct">계좌 정보 준비 중</span><button class="copy" id="copyAcct" type="button">복사</button></div>
+    <form id="orderForm" novalidate>
+      <label for="name">입금자명</label>
+      <input type="text" id="name" name="name" autocomplete="name" required>
+      <label for="email">파일 받을 이메일</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+      <div class="agree"><input type="checkbox" id="agree" required><label for="agree" style="margin:0">파일 발송을 위해 입금자명과 이메일을 수집·이용하는 데 동의해요. (보관: 발송 후 1년)</label></div>
+      <button class="btn full" type="submit" id="submitBtn">입금했어요, 이메일로 받기</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<div class="sticky"><div><b>19,000원</b> <small style="color:var(--sub)">전자책 + 워크북</small></div><a class="btn" href="#buy" data-ev="sticky_cta">받기</a></div>
+
+<footer class="wrap">
+  <p><b>반값집 견적실</b></p>
+  <p>문의: <span id="contact">banjip.lab 인스타그램 DM</span></p>
+  <p>판매자 정보: 상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호를 여기에 적어 주세요.</p>
+  <p>입력하신 입금자명과 이메일은 파일 발송과 문의 응대에만 쓰고, 발송 후 1년이 지나면 지워요.</p>
+</footer>
+
+<script>
+(function(){
+  var C=window.CONFIG||{};
+  var acct=document.getElementById('acct');
+  if(C.ACCOUNT){acct.textContent=C.ACCOUNT;}
+  document.getElementById('copyAcct').addEventListener('click',function(){
+    var t=C.ACCOUNT||'';
+    if(!t)return;
+    var b=this;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='복사됨';},function(){
+      var r=document.createRange();r.selectNodeContents(acct);var s=getSelection();s.removeAllRanges();s.addRange(r);
+    });
+  });
+  // Meta pixel
+  if(C.PIXEL_ID){
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init',C.PIXEL_ID);fbq('track','PageView');
+  }
+  function track(ev,params){try{if(window.fbq)fbq('track',ev,params||{});}catch(e){}}
+  document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){track('InitiateCheckout');});});
+
+  var form=document.getElementById('orderForm'),msg=document.getElementById('msg'),btn=document.getElementById('submitBtn');
+  function show(cls,text){msg.className='msg '+cls;msg.textContent=text;}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.name.value.trim(),email=form.email.value.trim();
+    if(!name){show('err','입금자명을 적어 주세요.');return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){show('err','이메일 주소를 다시 확인해 주세요.');return;}
+    if(!document.getElementById('agree').checked){show('err','수집·이용 동의에 체크해 주세요.');return;}
+    if(!C.SCRIPT_URL){show('err','지금은 신청을 받을 수 없어요. 잠시 뒤 다시 시도해 주세요.');return;}
+    btn.disabled=true;btn.textContent='보내는 중…';
+    var body=new URLSearchParams({name:name,email:email,ref:location.search.slice(1)});
+    fetch(C.SCRIPT_URL,{method:'POST',mode:'no-cors',body:body}).then(function(){
+      show('ok',email+' 로 다운로드 링크를 보냈어요. 몇 분 안에 안 보이면 스팸함도 확인해 주세요.');
+      btn.textContent='보냈어요';
+      track('Purchase',{value:19000,currency:'KRW'});
+    }).catch(function(){
+      btn.disabled=false;btn.textContent='입금했어요, 이메일로 받기';
+      show('err','보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
