@@ -25,244 +25,339 @@ window.CONFIG = {
 };
 </script>
 <style>
-:root{--bg:#faf5f2;--card:#fff;--ink:#1f1a17;--sub:#6e6862;--line:#e6ded7;--acc:#c2410c;--green:#224234;--soft:#f2ebe5}
+:root{--bg:#f7f4ee;--card:#fdfbf7;--white:#fff;--raised:#efe9df;--ink:#1f1b16;--sub:#5e554a;--muted:#7b7266;--line:rgba(31,27,22,.08);--line2:rgba(31,27,22,.14);--acc:#2f5a44;--accd:#264a38;--dark:#1c1a18;--dink:#efe9de;--dsub:#aaa398;--dmuted:#8a847a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.7;word-break:keep-all}
-img{max-width:100%;display:block}
-.wrap{max-width:640px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;background:#222 url(img/hero.jpg) center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(12,10,9,.85) 100%)}
-.hero .wrap{position:relative;padding-top:40px;padding-bottom:48px;width:100%}
-.brand{font-size:13px;letter-spacing:.08em;opacity:.85;margin-bottom:14px}
-.hero h1{font-size:clamp(30px,8vw,44px);line-height:1.3;margin:0 0 14px;font-weight:700;text-wrap:balance}
-.hero p{margin:0 0 22px;opacity:.9}
-.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:12px;border:0;font-size:17px;cursor:pointer;font-family:inherit}
-.btn.full{width:100%;text-align:center}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:28px 0 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.stat b{display:block;font-size:22px;line-height:1.3}
-.stat span{color:var(--sub);font-size:14px}
-section{padding:56px 0 8px}
-h2{font-size:24px;line-height:1.4;margin:0 0 16px;text-wrap:balance}
-h3{font-size:18px;margin:26px 0 6px}
-.lead{color:var(--sub);margin:0 0 18px}
-.fig{margin:14px 0 22px}
-.fig img{border-radius:12px;border:1px solid var(--line);background:#fff}
-.fig figcaption{color:var(--sub);font-size:14px;margin-top:8px}
-ul.clean{padding-left:20px;margin:10px 0}
-ul.clean li{margin:6px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 12px;margin:14px 0}
-.quote{background:var(--green);color:#fff;border-radius:16px;padding:22px}
-.quote p{margin:0 0 6px;font-size:18px;font-weight:600}
-.quote small{opacity:.8}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
-.faq summary{font-weight:600;cursor:pointer}
-.buy{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:24px;margin:20px 0 40px}
-.price{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px}
-.price s{color:var(--sub)}
-.price b{font-size:30px}
-.acct{background:var(--soft);border-radius:12px;padding:14px 16px;margin:12px 0 18px;font-weight:600}
-.acct .copy{margin-left:8px;font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:inherit}
-label{display:block;font-size:14px;color:var(--sub);margin:12px 0 6px}
-input[type=text],input[type=email]{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);font-size:16px;font-family:inherit;background:#fff}
-.agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--sub);margin:14px 0 18px}
-.agree input{margin-top:5px}
-.msg{margin-top:14px;padding:14px;border-radius:10px;display:none}
-.msg.ok{display:block;background:#e9f5ee;color:#1d5c3a}
-.msg.err{display:block;background:#fdecea;color:#9b2c1f}
-.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(250,245,242,.96);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:10}
-.sticky b{font-size:17px}
-.sticky .btn{padding:12px 20px;font-size:16px}
-.modal{position:fixed;inset:0;background:rgba(20,16,14,.45);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:0 0 env(safe-area-inset-bottom)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+.sec{padding-block:96px}
+.h2{font-size:clamp(28px,3.6vw,40px);line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.lead{font-size:17px;line-height:1.7;color:var(--sub)}
+.head{display:flex;flex-direction:column;gap:12px;max-width:720px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;font-size:17px;padding:12px 24px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;transition:background-color .16s cubic-bezier(.22,1,.36,1)}
+.btn:hover{background:var(--accd)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost:hover{background:var(--raised)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.94);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(6px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{font-weight:700;font-size:18px;text-decoration:none}
+.nav{display:flex;align-items:center;gap:24px;font-size:15px}
+.nav a{color:var(--sub);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.nav .btn{font-size:15px;padding:8px 16px;border-radius:8px;color:#fff}
+/* hero */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-block:64px 48px}
+.hero>div{flex:1 1 min(100%,460px);min-width:0}
+.hero .txt{display:flex;flex-direction:column;gap:24px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.hero .lead{font-size:18px;max-width:36rem}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:var(--muted)}
+.hero img{width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-bottom:80px}
+.stats div{padding:24px 0;display:flex;flex-direction:column;gap:4px}
+.stats b{font-size:clamp(24px,3vw,32px);font-weight:700;font-variant-numeric:tabular-nums}
+.stats span{color:var(--sub);font-size:15px}
+/* book */
+.split{display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start}
+.split>*{flex:1 1 min(100%,440px);min-width:0}
+.col{display:flex;flex-direction:column;gap:32px}
+.list{display:flex;flex-direction:column}
+.list>div{padding:20px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.list>div:last-child{border-bottom:1px solid var(--line)}
+.list h3{font-size:18px;font-weight:700}
+.list p{color:var(--sub)}
+.receipt{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 8px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px;font-variant-numeric:tabular-nums}
+.receipt .rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.receipt .rh b{font-size:18px}
+.receipt .rh span{font-size:13px;color:var(--muted)}
+.receipt ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.receipt li{display:flex;align-items:baseline;gap:8px}
+.receipt li i{flex:1;border-bottom:1px dotted rgba(31,27,22,.3)}
+.receipt li.muted{color:var(--muted)}
+.receipt .sum{border-top:2px solid var(--ink);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.receipt .sum b:last-child{font-size:clamp(24px,3vw,32px);color:var(--acc)}
+.receipt .foot{font-size:13px;color:var(--muted)}
+/* before-after */
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 24px;align-items:start;margin-top:40px}
+.ba figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.ba img{width:100%;border-radius:12px}
+.ba img.tall{aspect-ratio:4/5;object-fit:cover}
+figcaption{color:var(--sub);font-size:15px}
+figcaption b{color:var(--ink);font-weight:500}
+/* dark */
+.dark{background:var(--dark);color:var(--dsub)}
+.dark .h2{color:var(--dink)}
+.fears{display:flex;flex-direction:column;gap:24px}
+.fears>div{display:flex;gap:16px}
+.fears>div>span{flex:0 0 24px;color:var(--dmuted);font-variant-numeric:tabular-nums}
+.fears b{display:block;color:var(--dink);font-weight:500;margin-bottom:4px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pics figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.pics img{width:100%;height:clamp(280px,40vw,480px);object-fit:cover;border-radius:12px}
+.pics img.topcrop{object-position:top}
+.pics figcaption{font-size:13px;color:var(--dmuted)}
+/* preview */
+.pvhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.pv{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;margin-top:32px;scroll-snap-type:x mandatory}
+.pv button{flex:0 0 232px;padding:0;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:zoom-in;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05);scroll-snap-align:start}
+.pv img{width:100%}
+.hint{font-size:14px;color:var(--muted);margin-top:4px}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(20,18,16,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.lb.open{display:flex}
+.lb .bar{display:flex;align-items:center;gap:12px;color:var(--dink);font-size:15px;font-variant-numeric:tabular-nums}
+.lb .bar button{height:40px;min-width:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(239,233,222,.24);background:transparent;color:var(--dink);cursor:pointer;font-family:inherit;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:6px;background:#fff;cursor:zoom-out}
+/* workbook */
+.wb{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
+.wb>img{flex:1 1 min(100%,420px);min-width:0;max-width:520px;border-radius:12px;border:1px solid var(--line)}
+.wb>div{flex:1 1 min(100%,420px);min-width:0;display:flex;flex-direction:column;gap:24px}
+.wbl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));column-gap:24px}
+.wbl div{padding:12px 0;border-top:1px solid var(--line)}
+/* life */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:40px}
+.two img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
+blockquote{margin:40px 0 0;padding:8px 0 8px 24px;border-left:2px solid var(--acc);display:flex;flex-direction:column;gap:8px}
+blockquote p{font-size:clamp(20px,2.4vw,24px);font-weight:500;line-height:1.5}
+blockquote span{color:var(--muted);font-size:14px}
+/* buy */
+.buybg{background:var(--raised)}
+.buyl{display:flex;flex-direction:column;gap:24px}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px;font-size:17px}
+.steps li{display:flex;gap:16px}
+.steps li span:first-child{flex:0 0 24px;color:var(--muted);font-variant-numeric:tabular-nums}
+.buyl img{width:160px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.buy{background:var(--card);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 8px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px}
+.buy .ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px}
+.buy .ph div{display:flex;flex-direction:column;gap:4px}
+.buy .ph b{font-size:18px}
+.buy .ph small{color:var(--muted);font-size:14px}
+.price{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.price s{color:var(--muted);font-size:15px}
+.price b{font-size:32px!important;font-weight:700}
+.acct{background:var(--raised);border-radius:10px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.acct small{color:var(--muted);font-size:14px}
+.acct b{font-size:20px;font-variant-numeric:tabular-nums}
+.linkbtn{align-self:flex-start;background:none;border:0;padding:4px 0;text-decoration:underline;color:var(--sub);cursor:pointer;font-family:inherit;font-size:14px}
+form{display:flex;flex-direction:column;gap:16px}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--sub)}
+input[type=text],input[type=email]{width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--line2);font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.btn.full{width:100%;padding:16px}
+.msg{font-size:14px;min-height:20px}
+.msg.err{color:#dc2626}
+/* faq */
+.faq{max-width:880px}
+.faq .list{margin-top:32px}
+.faq .list>div{padding:24px 0;border-color:var(--line2)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(20,18,16,.45);display:none;align-items:flex-end;justify-content:center;z-index:30}
 .modal.open{display:flex}
-.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:26px max(22px,env(safe-area-inset-left)) 28px;max-height:92vh;overflow:auto}
-@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:20px}}
-.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.sheet .top b{font-size:20px}
-.x{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);font-size:18px;cursor:pointer}
-.sheet h3{margin:6px 0 4px;font-size:18px}
-.dl{display:grid;gap:10px;margin:16px 0 18px}
-.dl a{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px}
+.sheet{background:var(--card);width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:16px}}
+.sheet .mt{display:flex;justify-content:space-between;align-items:center}
+.sheet h3{font-size:24px;font-weight:700}
+.x{width:36px;height:36px;border-radius:10px;border:0;background:var(--raised);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.dl{display:grid;gap:8px;margin:8px 0}
+.dl a{display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;padding:16px;border-radius:10px}
 .dl a.sec{background:var(--ink)}
-.paybox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px;color:var(--sub)}
-.paybox .acc{color:var(--ink);font-size:20px;font-weight:700;margin:8px 0 2px;word-break:break-all}
-.paybox .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:14px;color:var(--ink)}
-.paybox .row b{font-size:22px}
-.linkbtn{background:none;border:0;padding:6px 0;text-decoration:underline;color:var(--sub);cursor:pointer;font-family:inherit;font-size:14px}
-.pv{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -4px;-webkit-overflow-scrolling:touch}
-.pv a{flex:0 0 78%;max-width:78%;scroll-snap-align:center}.pv img{width:100%;border-radius:8px;border:1px solid var(--line);background:#fff;box-shadow:0 6px 18px rgba(40,25,15,.08)}
-@media(min-width:600px){.pv a{flex-basis:46%;max-width:46%}}
-.pvhint{color:var(--sub);font-size:13px;margin:0}
-footer{color:var(--sub);font-size:13px;padding:30px 0 110px;border-top:1px solid var(--line);margin-top:30px}
-footer p{margin:4px 0}
+.paybox{background:var(--raised);border-radius:12px;padding:16px 20px;font-size:14px;color:var(--sub);display:flex;flex-direction:column;gap:4px}
+.paybox .acc{color:var(--ink);font-size:20px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.paybox .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line2);margin-top:12px;padding-top:12px;color:var(--ink)}
+.paybox .row b{font-size:22px;font-variant-numeric:tabular-nums}
+/* footer */
+footer{background:var(--dark);color:var(--dmuted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-block:48px}
+footer .wrap>div{display:flex;flex-direction:column;gap:4px}
+footer b{color:var(--dink);font-size:16px;margin-bottom:4px}
+/* mobile */
+.sticky{display:none}
+@media(max-width:760px){
+ .nav a:not(.btn){display:none}
+ .sec{padding-block:64px}
+ .hero{padding-block:40px 40px;gap:32px}
+ .split,.wb{gap:40px}
+ .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(247,244,238,.96);border-top:1px solid var(--line2);align-items:center;justify-content:space-between;gap:12px}
+ .sticky small{color:var(--muted)}
+ footer .wrap{padding-bottom:112px}
+}
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">반값집 견적실</a>
+  <nav class="nav">
+    <a href="#book">책 소개</a><a href="#before-after">공사 전후</a><a href="#preview">미리보기</a><a href="#workbook">워크북</a><a href="#faq">질문</a>
+    <a class="btn" href="#buy" data-ev="nav_cta">구매하기</a>
+  </nav>
+</div></header>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="brand">반값집 견적실 · 반셀프 인테리어 실전 기록</div>
-    <h1>턴키 견적 4,000만원 집,<br>반셀프로 2,300만원대에 끝냈어요</h1>
-    <p>1995년 준공 부천 32평 구축 아파트. 업체 12팀을 직접 부르고 17일 만에 끝낸 과정을 정산표와 문자 원문으로 보여드려요.</p>
-    <a class="btn" href="#buy" data-ev="hero_cta">전자책 + 워크북 받기</a>
+<main id="top">
+<div class="wrap">
+  <section class="hero">
+    <div class="txt">
+      <h1>턴키 견적 4,000만원 집,<br>반셀프로 2,300만원대에 끝냈어요</h1>
+      <p class="lead">1995년 준공 부천 32평 구축 아파트예요. 업체 12팀을 직접 부르고 17일 만에 끝낸 과정을 정산표와 문자 원문 그대로 담았어요.</p>
+      <div class="acts"><a class="btn" href="#buy" data-ev="hero_cta">19,000원에 받기</a><a class="btn ghost" href="#preview">앞부분 미리 읽기</a></div>
+      <p class="note">전자책 PDF 107쪽과 실전 워크북(PDF·엑셀)을 함께 드려요.</p>
+    </div>
+    <div><img src="img/hero.jpg" alt="반셀프로 바꾼 주방, 세로 타일과 흰 후드"></div>
+  </section>
+  <div class="stats">
+    <div><b>23,848,330원</b><span>가전 빼고 실제로 낸 돈</span></div>
+    <div><b>12팀</b><span>직접 부르고 일정을 맞춘 업체</span></div>
+    <div><b>17일</b><span>철거부터 가구 입고까지</span></div>
   </div>
-</header>
-
-<main class="wrap">
-
-<div class="stats">
-  <div class="stat"><b>23,848,330원</b><span>가전 빼고 실제로 낸 돈</span></div>
-  <div class="stat"><b>12팀</b><span>직접 부른 업체</span></div>
-  <div class="stat"><b>17일</b><span>철거부터 가구 입고까지</span></div>
-  <div class="stat"><b>5주</b><span>직장 다니면서 준비한 기간</span></div>
 </div>
 
+<section id="book" class="band"><div class="wrap sec split">
+  <div class="col">
+    <div class="head"><h2 class="h2">아낀 건 자재가 아니라 관리비였어요</h2>
+    <p class="lead">재건축 이야기가 나올지 몰라서 인테리어에 큰돈을 쓰기는 부담이었어요. 자재는 깎지 않았어요. 업체를 부르고, 일정을 짜고, 현장을 보는 일을 직접 했어요.</p></div>
+    <div class="list">
+      <div><h3>업체와 주고받은 문자 원문</h3><p>문자 866건 중 중요한 것을 골라 그대로 실었어요. 무엇을 어떻게 물어보면 되는지 따라 할 수 있어요.</p></div>
+      <div><h3>공정별 체크리스트와 순서</h3><p>철거부터 중문까지 공정마다 업체에 확인한 것, 그리고 일정이 겹쳤을 때 대처한 기록이에요.</p></div>
+      <div><h3>3년 살아 보고 쓴 평가</h3><p>공정마다 잘한 것과 후회한 것을 붙였어요. 같은 조건으로 2026년에 다시 받은 턴키 견적은 5,000~5,500만원이었어요.</p></div>
+    </div>
+  </div>
+  <div class="receipt">
+    <div class="rh"><b>얼마 들었냐면요</b><span>2023년 공사 · 가전 제외 · 원 단위</span></div>
+    <ul><li><span>이케아 주방</span><i></i><span>5,801,700</span></li><li><span>도배</span><i></i><span>3,440,000</span></li><li><span>마루 22.8평</span><i></i><span>2,234,000</span></li><li><span>전기</span><i></i><span>1,967,500</span></li><li><span>철거</span><i></i><span>1,600,000</span></li><li><span>필름</span><i></i><span>1,050,000</span></li><li><span>중문</span><i></i><span>1,050,000</span></li><li><span>설비·도기 설치</span><i></i><span>990,000</span></li><li><span>타일 시공</span><i></i><span>850,000</span></li><li><span>도기 자재</span><i></i><span>737,000</span></li><li><span>온수분배기</span><i></i><span>700,000</span></li><li><span>목공</span><i></i><span>680,000</span></li><li><span>타일 자재</span><i></i><span>539,000</span></li><li class="muted"><span>직접 산 자재·소품·잡비</span><i></i><span>약 2,210,000</span></li></ul>
+    <div class="sum"><b>합계</b><b>23,848,330원</b></div>
+    <p class="foot">책에는 공정별 처음 견적과 실제로 낸 돈, 차이가 난 이유까지 같이 있어요.</p>
+  </div>
+</div></section>
 
-<section>
-  <h2>앞부분 미리 읽어 보세요</h2>
-  <p class="lead">표지, 목차, 그리고 "결과부터 보여드릴게요" 편까지 책 앞부분 8장을 그대로 넣었어요.</p>
-  <div class="pv"><a href="img/p1.jpg" target="_blank" rel="noopener"><img src="img/p1.jpg" alt="전자책 1번째 장" loading="lazy"></a><a href="img/p2.jpg" target="_blank" rel="noopener"><img src="img/p2.jpg" alt="전자책 2번째 장" loading="lazy"></a><a href="img/p3.jpg" target="_blank" rel="noopener"><img src="img/p3.jpg" alt="전자책 3번째 장" loading="lazy"></a><a href="img/p4.jpg" target="_blank" rel="noopener"><img src="img/p4.jpg" alt="전자책 4번째 장" loading="lazy"></a><a href="img/p5.jpg" target="_blank" rel="noopener"><img src="img/p5.jpg" alt="전자책 5번째 장" loading="lazy"></a><a href="img/p6.jpg" target="_blank" rel="noopener"><img src="img/p6.jpg" alt="전자책 6번째 장" loading="lazy"></a><a href="img/p7.jpg" target="_blank" rel="noopener"><img src="img/p7.jpg" alt="전자책 7번째 장" loading="lazy"></a><a href="img/p8.jpg" target="_blank" rel="noopener"><img src="img/p8.jpg" alt="전자책 8번째 장" loading="lazy"></a></div>
-  <p class="pvhint">옆으로 넘겨 보세요 → 누르면 크게 볼 수 있어요.</p>
-</section>
-<section>
-  <h2>아낀 건 자재가 아니라 관리비였어요</h2>
-  <p>2023년에 받은 턴키 견적은 4,000~4,500만원이었어요. 재건축 이야기가 나올지 몰라서, 인테리어에 큰돈을 쓰기는 부담이었어요.</p>
-  <p>그래서 반셀프로 했어요. 자재는 깎지 않았어요. 도배는 실크 디아망, 마루는 노바마루 블랙라벨, 주방은 이케아 메토드예요. 업체를 부르고 일정을 짜고 현장을 보는 일을 직접 했어요.</p>
-  <figure class="fig"><img src="img/d2.jpg" alt="공정별 실제 지출 정산표" loading="lazy"><figcaption>공정별로 실제로 낸 돈. 책에는 처음 견적과 차이가 난 이유까지 원 단위로 있어요.</figcaption></figure>
-</section>
-
-<section>
-  <h2>공사 전과 후</h2>
-  <p class="lead">같은 자리에서 찍은 사진이에요. 책에는 공간마다 이런 사진이 들어 있어요.</p>
-  <figure class="fig"><img src="img/b1.jpg" alt="거실 공사 전후" loading="lazy"><figcaption>거실. 원목마루·파벽돌 아트월을 걷고 다크브라운 강마루와 흰 벽으로.</figcaption></figure>
-  <figure class="fig"><img src="img/b2.jpg" alt="주방 공사 전후" loading="lazy"><figcaption>주방. 연두색 하부장을 걷어내고 이케아 흰 주방, 세로 타일, 후드로.</figcaption></figure>
-  <figure class="fig"><img src="img/b3.jpg" alt="안방 공사 전후" loading="lazy"><figcaption>안방. 강마루와 실링팬. 붙박이장은 문짝을 그대로 살렸어요.</figcaption></figure>
-  <figure class="fig"><img src="img/b4.jpg" alt="욕실 공사 전후" loading="lazy"><figcaption>욕실. 타일은 그대로, 유리 가림막 자리에 욕조를 넣고 도기만 새것으로.</figcaption></figure>
-  <figure class="fig"><img src="img/b5.jpg" alt="현관문 공사 전후" loading="lazy"><figcaption>현관문 안쪽. 문은 바꾸지 않고 초록 필름만 붙였어요.</figcaption></figure>
-</section>
-
-<section>
-  <h2>3년째 이렇게 살고 있어요</h2>
-  <p class="lead">2026년 12월에 다시 찍은 사진이에요. 마루·벽지·간접등·실링팬 모두 공사 때 그대로예요.</p>
-  <figure class="fig"><img src="img/c1.jpg" alt="3년째 안방" loading="lazy"></figure>
-  <figure class="fig"><img src="img/e1.jpg" alt="중문까지 단 거실" loading="lazy"><figcaption>입주 일주일 뒤 중문까지 달고 끝난 거실이에요.</figcaption></figure>
+<section id="before-after" class="wrap sec">
+  <div class="head"><h2 class="h2">같은 자리에서 찍은 공사 전과 후</h2><p class="lead">책에는 공간마다 이런 사진이 들어 있어요.</p></div>
+  <div class="ba">
+    <figure><img class="tall" src="img/b1.jpg" alt="거실 공사 전후" loading="lazy"><figcaption><b>거실</b> · 원목마루와 파벽돌 아트월을 걷고 다크브라운 강마루와 흰 벽으로</figcaption></figure>
+    <figure><img class="tall" src="img/b3.jpg" alt="안방 공사 전후" loading="lazy"><figcaption><b>안방</b> · 강마루와 실링팬을 달고, 붙박이장은 문짝을 그대로 살렸어요</figcaption></figure>
+    <figure><img src="img/b2.jpg" alt="주방 공사 전후" loading="lazy"><figcaption><b>주방</b> · 연두 하부장을 걷어내고 이케아 흰 주방, 세로 타일, 후드로</figcaption></figure>
+    <figure><img src="img/b4.jpg" alt="욕실 공사 전후" loading="lazy"><figcaption><b>욕실</b> · 타일은 그대로 두고, 유리 가림막 자리에 욕조를 넣고 도기만 새것으로</figcaption></figure>
+  </div>
 </section>
 
-<section>
-  <h2>공사 전에 제일 무서웠던 네 가지, 이렇게 겪었어요</h2>
-  <h3>1. 추가금이 붙으면 어쩌지?</h3>
-  <p>붙었어요. 철거 견적 117만 5천원이 당일 160만원이 됐어요. 전기 정산서에는 하지도 않은 공사 8만원이 끼어 있어서 잡아서 뺐어요.</p>
-  <figure class="fig"><img src="img/d3.jpg" alt="철거 업체와 주고받은 문자" loading="lazy"><figcaption>철거 업체와 실제로 주고받은 문자</figcaption></figure>
-  <h3>2. 일정이 틀어지면 어쩌지?</h3>
-  <p>철거하다 주방 천장이 무너졌고, 세 팀이 같은 날 겹쳤고, 도배하는 3일 동안 저는 출장 중이었어요. 안 바꿔도 됐을 분배기에 70만원을 쓰기도 했어요.</p>
-  <figure class="fig"><img src="img/d4.jpg" alt="철거 때 무너진 주방 천장" loading="lazy"></figure>
-  <h3>3. 좋은 업체는 어떻게 찾지?</h3>
-  <p>12팀을 어디서 찾았고 무엇을 보고 골랐는지, 거른 업체는 왜 걸렀는지 적었어요.</p>
-  <h3>4. 누가 미리 알려줬으면…</h3>
-  <p>공정마다 업체에 물어보고 확인한 체크리스트, 실제로 보낸 견적 요청 문자, 직접 그린 조명 도면을 그대로 실었어요.</p>
-  <figure class="fig"><img src="img/d5.jpg" alt="공정별 확인 체크리스트" loading="lazy"></figure>
+<section class="dark"><div class="wrap sec split">
+  <div class="col">
+    <h2 class="h2">공사 전에 제일 무서웠던 네 가지, 이렇게 겪었어요</h2>
+    <div class="fears">
+      <div><span>01</span><p><b>추가금이 붙으면 어쩌지</b>붙었어요. 철거 견적 117만 5천원이 당일 160만원이 됐어요. 전기 정산서에 있던 하지 않은 공사 8만원은 잡아서 뺐어요.</p></div>
+      <div><span>02</span><p><b>일정이 틀어지면 어쩌지</b>철거하다 주방 천장이 무너졌고, 세 팀이 같은 날 겹쳤어요. 안 바꿔도 됐을 분배기에 70만원을 쓰기도 했어요.</p></div>
+      <div><span>03</span><p><b>좋은 업체는 어떻게 찾지</b>12팀을 어디서 찾았고 무엇을 보고 골랐는지, 거른 업체는 왜 걸렀는지 적었어요.</p></div>
+      <div><span>04</span><p><b>누가 미리 알려줬으면</b>체크리스트, 실제로 보낸 견적 요청 문자, 직접 그린 조명 도면을 그대로 실었어요.</p></div>
+    </div>
+  </div>
+  <div class="pics">
+    <figure><img class="topcrop" src="img/d3.jpg" alt="철거 업체와 주고받은 문자" loading="lazy"><figcaption>철거 업체와 주고받은 문자</figcaption></figure>
+    <figure><img src="img/d4.jpg" alt="철거 중 무너진 주방 천장" loading="lazy"><figcaption>철거 중 무너진 주방 천장</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="preview" class="wrap sec">
+  <div class="pvhead">
+    <div class="head"><h2 class="h2">앞부분을 먼저 읽어 보세요</h2><p class="lead">표지, 목차, "결과부터 보여드릴게요" 편까지 책 앞부분을 그대로 넣었어요.</p></div>
+    <span class="note">107쪽 중 앞 8장 공개</span>
+  </div>
+  <div class="pv"><button type="button" aria-label="표지 크게 보기"><img src="img/p1.jpg" alt="표지" loading="lazy"></button><button type="button" aria-label="목차 크게 보기"><img src="img/p2.jpg" alt="목차" loading="lazy"></button><button type="button" aria-label="목차 크게 보기"><img src="img/p3.jpg" alt="목차" loading="lazy"></button><button type="button" aria-label="결과부터 보여드릴게요 크게 보기"><img src="img/p4.jpg" alt="결과부터 보여드릴게요" loading="lazy"></button><button type="button" aria-label="공간별 공사 전후 크게 보기"><img src="img/p5.jpg" alt="공간별 공사 전후" loading="lazy"></button><button type="button" aria-label="얼마 들었냐면요 크게 보기"><img src="img/p6.jpg" alt="얼마 들었냐면요" loading="lazy"></button><button type="button" aria-label="앞부분 7쪽 크게 보기"><img src="img/p7.jpg" alt="앞부분 7쪽" loading="lazy"></button><button type="button" aria-label="앞부분 8쪽 크게 보기"><img src="img/p8.jpg" alt="앞부분 8쪽" loading="lazy"></button></div>
+  <p class="hint">장을 누르면 크게 볼 수 있어요.</p>
 </section>
 
-<section>
-  <h2>다른 인테리어 책과 다른 점</h2>
-  <ul class="clean">
-    <li>돈을 원 단위까지 공개해요. 공정별 처음 견적, 실제로 낸 돈, 차이가 난 이유까지요.</li>
-    <li>업체와 주고받은 문자 866건 중 중요한 것을 골라 원문 그대로 실었어요.</li>
-    <li>3년 살아 보고 썼어요. 공정마다 잘한 것과 후회한 것을 붙였어요.</li>
-    <li>2026년에 같은 조건으로 다시 견적을 받았어요. 턴키는 5,000~5,500만원이 됐어요.</li>
-  </ul>
-  <figure class="fig"><img src="img/d6.jpg" alt="2026년 재견적 비교" loading="lazy"></figure>
+<section id="workbook" class="band"><div class="wrap sec wb">
+  <img src="img/workbook.jpg" alt="실전 워크북 미리보기" loading="lazy">
+  <div>
+    <div class="head"><h2 class="h2">책을 우리 집에 바로 적용하는 워크북도 함께 드려요</h2><p class="lead">저희가 실제로 쓴 양식을 PDF와 엑셀로 정리했어요. 공정 순서대로 채우면 돼요.</p></div>
+    <div class="wbl"><div>콘셉트 · 집 진단 · 범위 결정표</div><div>공정 순서와 일정 캘린더</div><div>견적 비교·질문표, 요청 문자</div><div>업체 전달 시트, 현장 일지</div><div>검수 체크리스트</div><div>정산표 · A/S 기록</div></div>
+  </div>
+</div></section>
+
+<section class="wrap sec">
+  <div class="head"><h2 class="h2">3년째 이렇게 살고 있어요</h2><p class="lead">2026년 12월에 다시 찍은 사진이에요. 마루, 벽지, 간접등, 실링팬 모두 공사 때 그대로예요.</p></div>
+  <div class="two"><img src="img/c1.jpg" alt="3년째 안방" loading="lazy"><img src="img/e1.jpg" alt="초록 소파가 있는 거실과 중문" loading="lazy"></div>
+  <blockquote><p>"막막했던 부분들이 조금씩 보이기 시작했어요"</p><span>래피드 구매자 후기 · 별점 5점</span></blockquote>
 </section>
 
-<section>
-  <h2>실전 워크북도 같이 드려요</h2>
-  <p class="lead">책을 읽고 바로 우리 집에 적용할 수 있게, 저희가 쓴 양식을 그대로 정리했어요. PDF와 엑셀 두 가지로 드려요.</p>
-  <ul class="clean">
-    <li>콘셉트·집 진단·범위 결정표</li>
-    <li>공정 순서와 일정 캘린더</li>
-    <li>공정별 견적 비교·질문표, 견적 요청 문자 템플릿</li>
-    <li>업체 전달 시트, 현장 일지, 추가금 기록</li>
-    <li>검수 체크리스트, 정산표, A/S 기록</li>
-  </ul>
-  <figure class="fig"><img src="img/workbook.jpg" alt="워크북 미리보기" loading="lazy"></figure>
-</section>
-
-<section>
-  <div class="quote"><p>"막막했던 부분들이 조금씩 보이기 시작했어요"</p><small>구매자 후기 ★5</small></div>
-</section>
-
-<section>
-  <h2>이런 분께 맞아요</h2>
-  <ul class="clean"><li>첫 집 인테리어를 앞둔 30대 부부</li><li>구축 30평대, 샷시·확장은 하지 않을 분</li></ul>
-  <h2 style="margin-top:28px">이런 분께는 맞지 않아요</h2>
-  <ul class="clean"><li>샷시·확장·시스템 에어컨까지 하실 분 (저희가 안 해서 책에 없어요)</li><li>직접 시공하는 셀프 인테리어 방법을 찾는 분</li><li>공사 기간에 현장을 한 번도 못 보실 분</li></ul>
-</section>
-
-<section class="faq">
-  <h2>자주 묻는 질문</h2>
-  <details><summary>저희 집은 평수랑 지역이 달라요.</summary><p>금액은 그대로 맞지 않을 거예요. 그래서 금액보다 비율과 이유를 적었어요. 어디에 얼마가 들고, 어디서 견적이 달라지는지는 같아요.</p></details>
-  <details><summary>인테리어를 하나도 몰라도 읽을 수 있나요?</summary><p>저희도 처음이었어요. 업체에 보낸 문자를 그대로 실어서, 무엇을 어떻게 물어보면 되는지 따라 하실 수 있어요.</p></details>
-  <details><summary>파일은 어떻게 받나요?</summary><p>입금하신 뒤 아래 칸에 입금자명과 이메일을 적고 "입금했어요"를 누르면, 바로 그 이메일로 전자책과 워크북 다운로드 링크를 보내 드려요. 메일이 안 보이면 스팸함도 확인해 주세요.</p></details>
-  <details><summary>환불되나요?</summary><p>디지털 파일이라 받으신 뒤에는 환불이 어려워요. 파일이 열리지 않거나 설명과 다르면 받으신 날부터 3일 안에 메일로 연락 주세요. 확인하고 환불해 드려요.</p></details>
-</section>
-
-<section id="buy">
-  <div class="buy">
-    <h2 style="margin-bottom:4px">전자책 + 실전 워크북</h2>
-    <p class="lead" style="margin:0">PDF 107쪽 · 워크북 PDF·엑셀</p>
-    <div class="price"><s>29,000원</s><b id="price">19,000원</b></div>
-    <ol class="clean">
-      <li>아래 계좌로 입금해 주세요.</li>
-      <li>입금자명과 이메일을 적고 "입금했어요"를 눌러 주세요.</li>
-      <li>바로 이메일로 다운로드 링크를 보내 드려요.</li>
+<section id="buy" class="buybg"><div class="wrap sec split">
+  <div class="buyl">
+    <h2 class="h2">입금하고 바로 받으세요</h2>
+    <ol class="steps">
+      <li><span>1</span><span>아래 계좌로 19,000원을 입금해 주세요.</span></li>
+      <li><span>2</span><span>입금자명과 이메일을 적고 "입금했어요"를 눌러요.</span></li>
+      <li><span>3</span><span>바로 전자책과 워크북을 받고, 같은 링크를 메일로도 보내 드려요.</span></li>
     </ol>
-    <div class="acct"><span id="acct">계좌 정보 준비 중</span><button class="copy" id="copyAcct" type="button">복사</button></div>
+    <img src="img/cover.jpg" alt="전자책 표지" loading="lazy">
+  </div>
+  <div class="buy">
+    <div class="ph"><div><b>전자책 + 실전 워크북</b><small>PDF 107쪽 · 워크북 PDF·엑셀</small></div><div class="price"><s>29,000원</s><b id="price">19,000원</b></div></div>
+    <div class="acct"><small>입금 계좌</small><b id="acct">계좌 정보 준비 중</b><small id="holder"></small><button class="linkbtn" id="copyAcct" type="button">계좌번호 복사</button></div>
     <form id="orderForm" novalidate>
-      <label for="name">입금자명</label>
-      <input type="text" id="name" name="name" autocomplete="name" required>
-      <label for="email">파일 받을 이메일</label>
-      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
-      <div class="agree"><input type="checkbox" id="agree" required><label for="agree" style="margin:0">파일 발송을 위해 입금자명과 이메일을 수집·이용하는 데 동의해요. (보관: 발송 후 1년)</label></div>
-      <button class="btn full" type="submit" id="submitBtn">입금했어요, 이메일로 받기</button>
+      <label>입금자명<input type="text" id="name" name="name" autocomplete="name" required></label>
+      <label>파일 받을 이메일<input type="email" id="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <button class="btn full" type="submit" id="submitBtn">입금했어요</button>
       <div class="msg" id="msg"></div>
     </form>
   </div>
-</section>
+</div></section>
 
+<section id="faq" class="wrap sec faq">
+  <h2 class="h2">사기 전에 알아 두시면 좋아요</h2>
+  <div class="list">
+    <div><h3>저희 집은 평수랑 지역이 달라요</h3><p>금액은 그대로 맞지 않을 거예요. 그래서 금액보다 비율과 이유를 적었어요. 어디에 얼마가 들고, 어디서 견적이 달라지는지는 같아요.</p></div>
+    <div><h3>인테리어를 하나도 몰라도 읽을 수 있나요</h3><p>저희도 처음이었어요. 업체에 보낸 문자를 그대로 실어서 무엇을 어떻게 물어보면 되는지 따라 하실 수 있어요.</p></div>
+    <div><h3>이런 분께는 맞지 않아요</h3><p>샷시·확장·시스템 에어컨까지 하실 분, 직접 시공하는 셀프 인테리어 방법을 찾는 분, 공사 기간에 현장을 한 번도 못 보실 분께는 맞지 않아요.</p></div>
+    <div><h3>환불되나요</h3><p>디지털 파일이라 받으신 뒤에는 환불이 어려워요. 파일이 열리지 않거나 설명과 다르면 받으신 날부터 3일 안에 연락 주세요. 확인하고 환불해 드려요.</p></div>
+  </div>
+</section>
 </main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="미리보기 크게 보기">
+  <div class="bar">
+    <button type="button" id="lbPrev" aria-label="이전 장"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span id="lbCount">1 / 8</span>
+    <button type="button" id="lbNext" aria-label="다음 장"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button type="button" id="lbClose">닫기</button>
+  </div>
+  <img id="lbImg" src="img/p1.jpg" alt="">
+</div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
-    <div class="top"><b>전자책 + 워크북</b><button class="x" id="mClose" aria-label="닫기">✕</button></div>
-    <h3 id="mTitle">파일이 열렸어요.</h3>
-    <p style="margin:0;color:var(--sub)">지금 바로 받으실 수 있어요. 같은 링크를 <span id="mEmail"></span> 메일로도 보내 드렸어요.</p>
-    <div class="dl"><a id="dlEbook" href="#" target="_blank" rel="noopener">전자책 PDF 받기 →</a><a id="dlWb" class="sec" href="#" target="_blank" rel="noopener">워크북 (PDF + 엑셀) 받기 →</a></div>
+    <div class="mt"><b>전자책 + 워크북</b><button class="x" id="mClose" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <h3 id="mTitle">파일이 열렸어요</h3>
+    <p style="color:var(--sub)">지금 바로 받으실 수 있어요. 같은 링크를 <span id="mEmail"></span> 메일로도 보내 드렸어요.</p>
+    <div class="dl"><a id="dlEbook" href="#" target="_blank" rel="noopener">전자책 PDF 받기</a><a id="dlWb" class="sec" href="#" target="_blank" rel="noopener">워크북 (PDF + 엑셀) 받기</a></div>
     <div class="paybox">
       <div>아직 입금 전이라면 이 계좌로 입금해 주세요. 이미 입금했다면 다시 입금하지 않아도 돼요.</div>
-      <div class="acc" id="mAcct">계좌 정보 준비 중</div>
+      <div class="acc" id="mAcct">계좌 정보 준비 중</div><div id="mHold"></div>
       <button class="linkbtn" id="mCopy" type="button">계좌번호 복사</button>
       <div class="row"><span>입금할 금액</span><b>19,000원</b></div>
     </div>
   </div>
 </div>
 
-<div class="sticky"><div><b>19,000원</b> <small style="color:var(--sub)">전자책 + 워크북</small></div><a class="btn" href="#buy" data-ev="sticky_cta">받기</a></div>
+<div class="sticky"><div><b>19,000원</b> <small>전자책 + 워크북</small></div><a class="btn" href="#buy" data-ev="sticky_cta">받기</a></div>
 
-<footer class="wrap">
-  <p><b>반값집 견적실</b></p>
-  <p>문의: <span id="contact">banjip.lab 인스타그램 DM</span></p>
-  <p>판매자 정보: 상호 · 대표자 · 사업자등록번호 · 통신판매업 신고번호를 여기에 적어 주세요.</p>
-  <p>입력하신 입금자명과 이메일은 파일 발송과 문의 응대에만 쓰고, 발송 후 1년이 지나면 지워요.</p>
-</footer>
+<footer><div class="wrap">
+  <div><b>반값집 견적실</b><span>32평 구축 반셀프, 실제로 2,300만원대 들었어요.</span></div>
+  <div><span>운영 큐인사이드</span><span>문의 인스타그램 @banjip.lab · 블로그 blog.naver.com/banjiplab</span></div>
+</div></footer>
 
 <script>
 (function(){
   var C=window.CONFIG||{};
   var acct=document.getElementById('acct');
-  if(C.ACCOUNT){acct.textContent=C.ACCOUNT;}
+  var ACC=(C.ACCOUNT||'').replace(/\s*\(.*\)\s*$/,''),HOLD=((C.ACCOUNT||'').match(/\((.*)\)\s*$/)||[])[1]||'';
+  if(ACC){acct.textContent=ACC;document.getElementById('holder').textContent=HOLD;}
   document.getElementById('copyAcct').addEventListener('click',function(){
-    var t=C.ACCOUNT||'';
+    var t=ACC;
     if(!t)return;
     var b=this;
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='복사됨';},function(){
@@ -280,18 +375,17 @@ footer p{margin:4px 0}
   var form=document.getElementById('orderForm'),msg=document.getElementById('msg'),btn=document.getElementById('submitBtn');
   function show(cls,text){msg.className='msg '+cls;msg.textContent=text;}
   var modal=document.getElementById('modal');
-  function copyAcct(btn){var t=C.ACCOUNT||'';if(!t)return;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent='복사됨';},function(){});}
+  function copyAcct(btn){var t=ACC;if(!t)return;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent='복사됨';},function(){});}
   document.getElementById('mCopy').addEventListener('click',function(){copyAcct(this);});
   document.getElementById('mClose').addEventListener('click',function(){modal.classList.remove('open');});
   modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
-  if(C.ACCOUNT)document.getElementById('mAcct').textContent=C.ACCOUNT;
+  if(ACC){document.getElementById('mAcct').textContent=ACC;document.getElementById('mHold').textContent=HOLD;}
   function setDl(id,url){var a=document.getElementById(id);if(url){a.href=url;}else{a.removeAttribute('href');a.textContent='파일 준비 중이에요. 메일로 보내 드릴게요.';a.style.opacity=.6;}}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=form.name.value.trim(),email=form.email.value.trim();
     if(!name){show('err','입금자명을 적어 주세요.');return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){show('err','이메일 주소를 다시 확인해 주세요.');return;}
-    if(!document.getElementById('agree').checked){show('err','수집·이용 동의에 체크해 주세요.');return;}
     msg.className='msg';
     if(C.SCRIPT_URL){
       var body=new URLSearchParams({name:name,email:email,ref:location.search.slice(1)});
@@ -303,6 +397,16 @@ footer p{margin:4px 0}
     btn.textContent='다시 받기';
     track('Purchase',{value:19000,currency:'KRW'});
   });
+  // 미리보기 크게 보기
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCount=document.getElementById('lbCount');
+  var pages=[].slice.call(document.querySelectorAll('.pv button'));var cur=0;
+  function showPage(i){cur=(i+pages.length)%pages.length;var im=pages[cur].querySelector('img');lbImg.src=im.getAttribute('src');lbImg.alt=im.alt;lbCount.textContent=(cur+1)+' / '+pages.length;}
+  pages.forEach(function(b,i){b.addEventListener('click',function(){showPage(i);lb.classList.add('open');});});
+  document.getElementById('lbPrev').addEventListener('click',function(){showPage(cur-1);});
+  document.getElementById('lbNext').addEventListener('click',function(){showPage(cur+1);});
+  document.getElementById('lbClose').addEventListener('click',function(){lb.classList.remove('open');});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===lbImg)lb.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')showPage(cur-1);if(e.key==='ArrowRight')showPage(cur+1);});
 })();
 </script>
 </body>
